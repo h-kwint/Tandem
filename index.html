@@ -8,59 +8,100 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Списки">
-<meta name="theme-color" content="#f3f5f1" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#151a18" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f5f1">
 <title>Списки</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f6b52'/%3E%3Cpath d='M18 33l10 10 19-22' fill='none' stroke='white' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <script>
 // ====== ЄДИНЕ НАЛАШТУВАННЯ: адреса Firebase Realtime Database ======
 const DB_URL = "https://tandem-9b6b6-default-rtdb.europe-west1.firebasedatabase.app";
-// Приклад: "https://my-lists-default-rtdb.europe-west1.firebasedatabase.app"
 </script>
 <style>
-:root{--bg:#f3f5f1;--card:#fff;--ink:#1b2421;--mute:#5f6d67;--line:#dbe1dc;--acc:#1f6b52;--on:#fff;--bad:#a8321f}
-@media(prefers-color-scheme:dark){:root{--bg:#151a18;--card:#1f2623;--ink:#e8eeea;--mute:#9aa8a1;--line:#333d38;--acc:#6cc7a4;--on:#10201a;--bad:#f0917f}}
+:root,[data-theme=auto]{--bg:#f3f5f1;--card:#fff;--ink:#1b2421;--mute:#5f6d67;--line:#dbe1dc;--acc:#1f6b52;--on:#fff;--bad:#a8321f;--font:system-ui,sans-serif;color-scheme:light}
+@media(prefers-color-scheme:dark){:root,[data-theme=auto]{--bg:#151a18;--card:#1f2623;--ink:#e8eeea;--mute:#9aa8a1;--line:#333d38;--acc:#6cc7a4;--on:#10201a;--bad:#f0917f;color-scheme:dark}}
+[data-theme=dawn]{--bg:#ffe9e0;--card:#fffaf7;--ink:#3a1c1c;--mute:#7c5357;--line:#efcdc1;--acc:#b03350;--on:#fff;--bad:#a8321f;color-scheme:light}
+[data-theme=lilac]{--bg:#e8e3fa;--card:#fcfbff;--ink:#271f45;--mute:#615883;--line:#d2c9ed;--acc:#6640c4;--on:#fff;--bad:#a8321f;color-scheme:light}
+[data-theme=ink]{--bg:#f6f6f4;--card:#fff;--ink:#111;--mute:#555;--line:#a9a9a5;--acc:#111;--on:#fff;--bad:#a8321f;color-scheme:light}
+[data-theme=forest]{--bg:#12241c;--card:#1c3328;--ink:#e6f2e6;--mute:#a2bba8;--line:#31503f;--acc:#f0b94a;--on:#2a1d00;--bad:#ff9d8a;color-scheme:dark}
+[data-theme=night]{--bg:#0e1430;--card:#1a2148;--ink:#e9ebff;--mute:#a5add9;--line:#303a70;--acc:#8fa8ff;--on:#0b1030;--bad:#ff9d9d;color-scheme:dark}
+[data-theme=cherry]{--bg:#2a0f1c;--card:#3c1829;--ink:#ffe9f0;--mute:#d3a5b8;--line:#5d2c42;--acc:#ff8fb1;--on:#3a0a1c;--bad:#ffb199;color-scheme:dark}
+[data-font=serif]{--font:Georgia,"Noto Serif",serif}
+[data-font=mono]{--font:ui-monospace,"Roboto Mono",Menlo,monospace}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 system-ui,sans-serif}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;min-height:100dvh;color:var(--ink);font:17px/1.4 var(--font)}
+[data-pattern=dots] body{background:radial-gradient(var(--line) 1.6px,transparent 2px) 0 0/22px 22px}
+[data-pattern=grid] body{background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/26px 26px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/26px 26px}
+[data-pattern=rays] body{background:repeating-linear-gradient(135deg,transparent 0 16px,color-mix(in srgb,var(--line) 55%,transparent) 16px 32px)}
 button,input{font:inherit;color:inherit}
-button{border:0;background:none;cursor:pointer;min-height:44px;min-width:44px;touch-action:manipulation}
+button{border:0;background:none;cursor:pointer;min-height:44px;min-width:44px;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 main{max-width:600px;margin:auto;padding:calc(12px + env(safe-area-inset-top)) 16px 120px}
 header{display:flex;align-items:center;gap:4px;min-height:52px}
 h1{font-size:26px;line-height:1.2;margin:0;flex:1;overflow-wrap:anywhere;min-width:0}
 .icon{font-size:24px;color:var(--acc);flex:none}
 .link{color:var(--acc);font-weight:600;padding:0 8px;flex:none}
-#status{color:var(--mute);font-size:14px;margin:0 0 14px;min-height:20px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin-bottom:8px}
+#status{color:var(--mute);font-size:14px;margin:0}
 #status.bad{color:var(--bad)}
 ul{list-style:none;margin:0;padding:0}
-li{display:flex;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+li{display:flex;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;--by:var(--mute);--did:var(--acc)}
 .open{flex:1;display:flex;align-items:center;gap:12px;text-align:left;padding:14px 16px;min-width:0}
 .open b{flex:1;font-weight:600;overflow-wrap:anywhere;min-width:0}
-.open span{color:var(--mute);font-variant-numeric:tabular-nums}
+.open span{color:var(--mute)}
 .check{width:52px;height:52px;display:grid;place-items:center;flex:none}
-.check i{width:26px;height:26px;border:2px solid var(--mute);border-radius:8px;display:grid;place-items:center}
-.check svg{display:none;width:16px}
-.done .check i{background:var(--acc);border-color:var(--acc)}
-.done .check svg{display:block;stroke:var(--on)}
-.text{flex:1;text-align:left;padding:12px 14px 12px 0;overflow-wrap:anywhere;min-width:0}
-.done .text{color:var(--mute);text-decoration:line-through}
+.check i{width:26px;height:26px;border:2.5px solid var(--by);border-radius:8px;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.check svg{width:17px;stroke:#fff;stroke-dasharray:16;stroke-dashoffset:16;transition:stroke-dashoffset .3s .08s ease-out}
+.done .check i{background:var(--did);border-color:var(--did)}
+.done .check svg{stroke-dashoffset:0}
+.text{flex:1;text-align:left;padding:12px 8px 12px 0;overflow-wrap:anywhere;min-width:0}
+.text>span:first-child{background:linear-gradient(currentColor,currentColor) 0 55%/0 1.5px no-repeat;transition:background-size .5s .1s ease-out,color .4s}
+.done .text>span:first-child{background-size:100% 1.5px;color:var(--mute)}
+.chips{display:flex;gap:6px;margin-top:6px}
+.chips:empty{display:none}
+.chips span{border:2px solid var(--c);border-radius:99px;padding:1px 8px;font-size:15px;line-height:1.4}
+.ava{display:block;width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;font:700 13px/24px system-ui,sans-serif;text-align:center;flex:none}
+#me .ava{width:34px;height:34px;font-size:17px;line-height:34px;margin:auto}
+.smile{flex:none;color:var(--mute);display:grid;place-items:center;width:48px;height:48px}
 .sub{display:flex;align-items:center;justify-content:space-between;color:var(--mute);margin:14px 0 4px}
 .empty{color:var(--mute);padding:28px 4px}
 #add{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
 #add div{max-width:568px;margin:auto;display:flex;gap:8px}
 input{width:100%;min-width:0;height:48px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 14px}
 .main{background:var(--acc);color:var(--on);border-radius:12px;padding:0 18px;font-weight:600;height:48px;flex:none}
-dialog{border:0;border-radius:16px;background:var(--card);color:var(--ink);padding:20px;width:min(420px,calc(100vw - 32px))}
-dialog::backdrop{background:#0008}
-dialog h2{margin:0 0 14px;font-size:19px}
-.row{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+dialog{border:0;border-radius:16px;background:var(--card);color:var(--ink);padding:20px;width:min(420px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}
+dialog::backdrop{background:#0009}
+dialog h2{margin:0 0 14px;font-size:20px;overflow-wrap:anywhere}
+dialog h3{margin:18px 0 8px;font-size:15px;color:var(--mute);font-weight:600}
+dialog p{margin:10px 0 0;color:var(--mute);font-size:15px}
+.row{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
 .danger{color:var(--bad);margin-right:auto;font-weight:600;padding:0 8px}
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);border-radius:12px;padding:4px 8px 4px 16px;display:flex;align-items:center;gap:6px;max-width:calc(100vw - 32px);min-height:48px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{border:2px solid var(--line);border-radius:12px;padding:0 12px}
+.opts [aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+#colors button{border-radius:50%;background:var(--c);border:0;width:44px}
+#colors [aria-pressed=true]{box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--c)}
+#colors button:disabled{opacity:.25;cursor:default}
+#themes{display:grid;grid-template-columns:1fr 1fr}
+#themes button{background:var(--bg);color:var(--ink);display:flex;align-items:center;gap:10px;min-height:52px;text-align:left}
+#themes button::before{content:"";width:20px;height:20px;border-radius:7px;background:var(--acc);flex:none}
+#themes [aria-pressed=true]{border-color:var(--acc)}
+#emo{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#emo button{font-size:30px;height:64px;border-radius:12px;border:2px solid var(--line)}
+#emo [aria-pressed=true]{border-color:var(--acc);background:var(--bg)}
+#wheel{text-align:center}
+#stage{position:relative;max-width:330px;margin:auto}
+#stage svg{display:block;width:100%}
+#stage::before{content:"";position:absolute;z-index:1;left:50%;top:-4px;transform:translateX(-50%);border:13px solid transparent;border-top:22px solid var(--ink);border-bottom:0}
+#won{min-height:64px;margin-top:14px;font-size:22px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+#won small{display:block;font-size:15px;font-weight:400;color:var(--mute);margin-top:4px}
+#wheel .row{justify-content:center}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);border-radius:12px;padding:4px 8px 4px 16px;display:flex;align-items:center;gap:6px;width:max-content;max-width:calc(100vw - 32px);min-height:48px}
 #toast button{font-weight:700;padding:0 10px}
+.main:disabled{opacity:.45;cursor:default}
 #welcome p{color:var(--mute)}
 #welcome form{display:flex;gap:8px;margin-top:8px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -78,8 +119,9 @@ dialog h2{margin:0 0 14px;font-size:19px}
       <h1 id="title"></h1>
       <button class="link" id="rename">Змінити</button>
       <button class="link" id="share">Запросити</button>
+      <button id="me" aria-label="Профіль і вигляд"></button>
     </header>
-    <p id="status" role="status"></p>
+    <div class="bar"><p id="status" role="status"></p><button class="link" id="spin">Рулетка</button></div>
     <ul id="rows"></ul>
     <div class="sub" id="doneHead" hidden><span id="doneCount"></span><button class="link" id="clear">Прибрати виконані</button></div>
     <ul id="doneRows"></ul>
@@ -87,9 +129,26 @@ dialog h2{margin:0 0 14px;font-size:19px}
   </section>
 </main>
 <form id="add" hidden><div><input id="addText" maxlength="500" autocomplete="off" enterkeyhint="done"><button class="main">Додати</button></div></form>
-<div id="toast" role="status" hidden><span></span><button>Повернути</button></div>
-<dialog id="dlg"><form method="dialog"><h2></h2><input id="dlgText" maxlength="500" autocomplete="off">
+<div id="toast" role="status" hidden><span></span><button></button></div>
+
+<dialog id="dlg"><form method="dialog"><h2></h2><input id="dlgText" maxlength="500" autocomplete="off"><p id="dlgBy"></p>
   <div class="row"><button type="button" class="danger" id="dlgDel">Видалити</button><button type="button" class="link" id="dlgNo">Скасувати</button><button class="main">Зберегти</button></div></form></dialog>
+
+<dialog id="react"><h2></h2><div id="emo"></div><p id="whoReacted"></p></dialog>
+
+<dialog id="prof"><form method="dialog"><h2>Профіль і вигляд</h2>
+  <div id="known"><h3>Уже користуєшся з іншого пристрою? Обери себе</h3><div class="opts" id="people"></div></div>
+  <h3><label for="pname">Твоє ім’я</label></h3><input id="pname" maxlength="30" autocomplete="off" required>
+  <h3>Твій колір: ним позначено все, що додаєш ти</h3><div class="opts" id="colors"></div>
+  <h3>Тема (бачиш лише ти)</h3><div class="opts" id="themes"></div>
+  <h3>Тло</h3><div class="opts" id="patterns"></div>
+  <h3>Шрифт</h3><div class="opts" id="fonts"></div>
+  <div class="row"><button type="button" class="link" id="profNo">Скасувати</button><button class="main">Готово</button></div>
+  <p>Версія 2</p></form></dialog>
+
+<dialog id="wheel"><h2>Рулетка</h2><div id="stage"></div><div id="won" role="status"></div>
+  <div class="row"><button class="link" id="wheelNo">Закрити</button><button class="main" id="again">Ще раз</button></div></dialog>
+
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -101,8 +160,15 @@ const rnd = n => { const a = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwx
   return [...crypto.getRandomValues(new Uint8Array(n))].map(b => a[b & 63]).join("") };
 const keyFrom = s => (String(s).match(/#k=([\w-]{22,64})/) || [])[1];
 const BASE = DB_URL.trim().replace(/\/+$/, "");
+const calm = matchMedia("(prefers-reduced-motion:reduce)");
 
-let key, tree = {}, outbox = [], listId = null, es, lastSeen = 0, online = false, denied = false, sending = false, retry, toastTimer;
+const COLORS = { "#c2410c": "помаранчевий", "#be185d": "рожевий", "#7c3aed": "фіолетовий", "#1d4ed8": "синій", "#0f766e": "бірюзовий", "#4d7c0f": "зелений", "#a16207": "золотий", "#b91c1c": "червоний" };
+const THEMES = { auto: "Як у телефоні", dawn: "Світанок", lilac: "Лаванда", ink: "Чорнило", forest: "Ліс", night: "Опівніч", cherry: "Вишня" };
+const PATTERNS = { none: "Чисте", dots: "Крапки", grid: "Клітинка", rays: "Смуги" };
+const FONTS = { sans: "Звичайний", serif: "Книжковий", mono: "Друкарський" };
+const EMOJI = ["❤️", "🔥", "😂", "😍", "🎉", "🤔", "👀", "👎"];
+
+let key, me, tree = {}, outbox = [], listId = null, es, lastSeen = 0, online = false, denied = false, sending = false, retry, toastTimer;
 
 // ---------- дані ----------
 function setAt(path, val){
@@ -140,7 +206,7 @@ function connect(){
     const { path, data } = JSON.parse(e.data);
     if (patch) for (const k in data) setAt(path + "/" + k, data[k]); else setAt(path, data);
     for (const op of outbox) setAt(op.path, op.val); // ще не надіслані зміни мають пріоритет
-    denied = false; save(); render(); seen();
+    denied = false; save(); applyLook(); render(); seen(); checkSpins(); askMe();
   };
   src.addEventListener("put", onData(false));
   src.addEventListener("patch", onData(true));
@@ -153,10 +219,17 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) resu
 addEventListener("online", resume);
 addEventListener("offline", () => { online = false; status() });
 
+// ---------- люди ----------
+function person(id){
+  const p = id && tree.people?.[id];
+  return p && typeof p.name === "string" ? { ...p, color: COLORS[p.color] ? p.color : "#5f6d67" } : null;
+}
+function avatar(p){ const a = el("span", "ava", [...p.name][0].toUpperCase()); a.style.setProperty("--c", p.color); a.title = p.name; return a }
+
 // ---------- вигляд ----------
 function status(){
   const s = $("status"); s.className = "";
-  if (!BASE) s.textContent = "Пробний режим: базу ще не підключено, списки лише на цьому пристрої";
+  if (!BASE) s.textContent = "Пробний режим: списки лише на цьому пристрої";
   else if (denied) { s.textContent = "База відхилила запит. Перевір правила доступу"; s.className = "bad" }
   else if (!online) s.textContent = outbox.length ? "Немає зв’язку. Зміни надішлються пізніше" : "З’єднання…";
   else s.textContent = outbox.length ? "Зберігаю…" : "Синхронізовано";
@@ -165,38 +238,85 @@ const sorted = (o, f) => Object.entries(o || {}).filter(([, v]) => v && typeof v
 const lists = () => sorted(tree.lists, "name");
 const items = id => sorted(tree.lists?.[id]?.items, "t");
 function el(tag, cls, text){ const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e }
+const setText = (e, t) => { if (e.textContent !== t) e.textContent = t };
 
+// Рядки живуть між перемальовками, тому зміни можна анімувати
+let nodes = new Map(), view = null; const hold = new Map();
+function makeItem(id){
+  const li = el("li"), c = el("button", "check"), t = el("button", "text"), s = el("span"), chips = el("span", "chips"), who = el("span"), r = el("button", "smile");
+  c.innerHTML = '<i><svg viewBox="0 0 16 16" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.5 3.5L13 4.5"/></svg></i>';
+  r.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1.8 2.3 5.2 2.3 7 0M9 9.6v.2M15 9.6v.2"/></svg>';
+  c.setAttribute("role", "checkbox"); r.setAttribute("aria-label", "Реакція");
+  t.append(s, chips); li.append(c, t, who, r);
+  const L = listId, base = `lists/${L}/items/${id}`, cur = () => tree.lists[L].items[id];
+  c.onclick = () => { const on = !cur().done; if (on && me) write(base + "/doneBy", me); write(base + "/done", on) };
+  t.onclick = () => { const it = cur(), by = person(it.by), did = it.done && person(it.doneBy);
+    edit("Змінити пункт", it.t, v => write(base + "/t", v), () => remove(base, it, "Пункт видалено"), [by && `Ідея: ${by.name}`, did && `Виконання: ${did.name}`].filter(Boolean).join(". ")) };
+  r.onclick = () => openReact(base, cur);
+  li.update = (it, fresh) => {
+    const by = person(it.by), did = person(it.doneBy);
+    li.style.setProperty("--by", by ? by.color : "var(--mute)");
+    li.style.setProperty("--did", did ? did.color : "#5f6d67");
+    const flipped = !fresh && !!it.done !== li.classList.contains("done");
+    li.classList.toggle("done", !!it.done);
+    c.setAttribute("aria-checked", !!it.done); c.setAttribute("aria-label", it.t); setText(s, it.t);
+    const sig = by ? by.name + by.color : "";
+    if (li.sig !== sig) { li.sig = sig; who.replaceChildren(...by ? [avatar(by)] : []) }
+    const rs = Object.entries(it.r || {}).filter(([p, e]) => person(p) && EMOJI.includes(e)), rsig = JSON.stringify(rs) + rs.map(([p]) => person(p).color);
+    if (li.rsig !== rsig) {
+      const old = li.rs || {};
+      chips.replaceChildren(...rs.map(([p, e]) => { const x = el("span", "", e), P = person(p); x.style.setProperty("--c", P.color); x.title = P.name;
+        if (!fresh && old[p] !== e && !calm.matches) x.animate([{ transform: "scale(0)" }, { transform: "scale(1.5)", offset: .6 }, { transform: "scale(1)" }], { duration: 420, easing: "ease-out" });
+        return x }));
+      li.rsig = rsig; li.rs = Object.fromEntries(rs);
+    }
+    if (flipped && it.done && !calm.matches) {
+      hold.set(id, 1); setTimeout(() => { hold.delete(id); render() }, 950); // дати домалювати галочку, тоді перенести вниз
+      if (it.doneBy !== me && did) li.animate([{ boxShadow: `0 0 0 0 ${did.color}` }, { boxShadow: `0 0 0 5px ${did.color}`, offset: .3 }, { boxShadow: `0 0 0 5px ${did.color}00` }], { duration: 1100 });
+    }
+  };
+  return li;
+}
+function makeList(id){
+  const li = el("li"), b = el("button", "open"), n = el("b"), c = el("span");
+  b.append(n, c); li.append(b); b.onclick = () => go(id);
+  li.update = l => { const all = items(id), left = all.filter(([, i]) => !i.done).length;
+    setText(n, l.name); setText(c, all.length ? (left ? `залишилось ${left}` : "готово") : "порожній") };
+  return li;
+}
+function place(ul, els){
+  els.forEach((e, i) => { if (ul.children[i] !== e) ul.insertBefore(e, ul.children[i] || null) });
+  while (ul.children.length > els.length) ul.lastChild.remove();
+}
 function render(){
-  if (listId && !tree.lists?.[listId]?.name) { listId = null }
-  const L = listId && tree.lists[listId];
+  if (listId && !tree.lists?.[listId]?.name) listId = null;
+  const L = listId && tree.lists[listId], same = view === (listId || "home"), move = same && !calm.matches;
+  if (!same) { nodes = new Map(); hold.clear(); view = listId || "home" }
   $("title").textContent = L ? L.name : "Списки";
-  $("back").hidden = $("rename").hidden = !L; $("share").hidden = !!L;
+  $("back").hidden = $("rename").hidden = !L; $("share").hidden = $("me").hidden = !!L;
   $("addText").placeholder = L ? "Новий пункт" : "Назва нового списку";
   $("addText").setAttribute("aria-label", $("addText").placeholder);
-  const focus = document.activeElement?.dataset?.f;
-  let open = [], done = [];
-  if (L) {
-    for (const [id, it] of items(listId)) {
-      const li = el("li", it.done ? "done" : ""), c = el("button", "check"), t = el("button", "text", it.t);
-      c.innerHTML = '<i><svg viewBox="0 0 16 16" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.5 3.5L13 4.5"/></svg></i>';
-      c.setAttribute("role", "checkbox"); c.setAttribute("aria-checked", !!it.done); c.setAttribute("aria-label", it.t);
-      c.dataset.f = "c" + id; t.dataset.f = "t" + id;
-      const base = `lists/${listId}/items/${id}`;
-      c.onclick = () => write(base + "/done", !it.done);
-      t.onclick = () => edit("Змінити пункт", it.t, v => write(base + "/t", v), () => remove(base, it, "Пункт видалено"));
-      li.append(c, t); (it.done ? done : open).push(li);
-    }
-  } else for (const [id, l] of lists()) {
-    const all = items(id), b = el("button", "open"), left = all.filter(([, i]) => !i.done).length;
-    b.append(el("b", "", l.name), el("span", "", all.length ? (left ? `залишилось ${left}` : "готово") : "порожній"));
-    b.dataset.f = "l" + id; b.onclick = () => go(id);
-    const li = el("li"); li.append(b); open.push(li);
+  const mine = person(me) || { name: "?", color: "#5f6d67" }; $("me").replaceChildren(avatar(mine));
+
+  const focus = document.activeElement, was = new Map();
+  if (move) for (const [id, n] of nodes) was.set(id, n.getBoundingClientRect().top);
+  const next = new Map(), open = [], done = [];
+  for (const [id, v] of L ? items(listId) : lists()) {
+    const fresh = !nodes.has(id), n = nodes.get(id) || (L ? makeItem(id) : makeList(id));
+    n.update(v, fresh); next.set(id, n);
+    (L && v.done && !hold.has(id) ? done : open).push(n);
   }
-  $("rows").replaceChildren(...open); $("doneRows").replaceChildren(...done);
+  nodes = next; place($("rows"), open); place($("doneRows"), done);
   $("doneHead").hidden = !done.length; $("doneCount").textContent = `Виконано: ${done.length}`;
+  $("spin").hidden = !L || items(listId).filter(([, i]) => !i.done).length < 2;
   $("empty").hidden = open.length + done.length > 0;
   $("empty").textContent = L ? "Тут поки порожньо. Додай перший пункт унизу." : "Списків ще немає. Напиши назву першого внизу.";
-  if (focus) document.querySelector(`[data-f="${CSS.escape(focus)}"]`)?.focus({ preventScroll: true });
+  if (move) for (const [id, n] of nodes) {
+    n.anim?.cancel();
+    if (!was.has(id)) n.anim = n.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: "ease-out" });
+    else { const d = was.get(id) - n.getBoundingClientRect().top; if (Math.abs(d) > 1) n.anim = n.animate([{ transform: `translateY(${d}px)` }, { transform: "none" }], { duration: 380, easing: "cubic-bezier(.2,.8,.2,1)" }) }
+  }
+  if (focus !== document.activeElement && focus?.isConnected) focus.focus({ preventScroll: true });
   status();
 }
 function go(id){ // кнопка «назад» на телефоні повертає до переліку
@@ -206,29 +326,131 @@ addEventListener("popstate", e => { if (keyFrom(location.hash) !== key) return l
 addEventListener("hashchange", () => { if (keyFrom(location.hash) !== key) location.reload() });
 
 let onSave, onDel;
-function edit(title, val, s, d){ $("dlg").querySelector("h2").textContent = title; $("dlgText").value = val; onSave = s; onDel = d; $("dlg").showModal() }
+function edit(title, val, s, d, by = ""){ $("dlg").querySelector("h2").textContent = title; $("dlgText").value = val; $("dlgBy").textContent = by; onSave = s; onDel = d; $("dlg").showModal() }
 $("dlg").querySelector("form").onsubmit = () => { const v = $("dlgText").value.trim(); if (v) onSave(v) };
 $("dlgNo").onclick = () => $("dlg").close();
 $("dlgDel").onclick = () => { $("dlg").close(); onDel() };
+for (const d of document.querySelectorAll("dialog")) d.addEventListener("click", e => { if (e.target === d && d.id !== "prof") { const r = d.getBoundingClientRect(); if (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right) d.close() } });
 
-function toast(text, undo){
-  clearTimeout(toastTimer); const t = $("toast"); t.hidden = false; t.firstChild.textContent = text;
-  t.lastChild.hidden = !undo; t.lastChild.onclick = () => { t.hidden = true; undo() };
+function toast(text, act, label = "Повернути"){
+  clearTimeout(toastTimer); const t = $("toast"), [s, b] = t.children; t.hidden = false; s.textContent = text;
+  b.hidden = !act; b.textContent = label; b.onclick = () => { t.hidden = true; act() };
   toastTimer = setTimeout(() => t.hidden = true, 6000);
 }
 function remove(path, val, text){ const copy = structuredClone(val); write(path, null); toast(text, () => write(path, copy)) }
 
+// ---------- реакції ----------
+function openReact(base, cur){
+  if (!person(me)) return openProf();
+  const it = cur(), mine = it.r?.[me];
+  $("react").querySelector("h2").textContent = it.t;
+  $("emo").replaceChildren(...EMOJI.map(e => { const b = el("button", "", e); b.setAttribute("aria-pressed", mine === e);
+    b.onclick = () => { $("react").close(); if (cur()) write(`${base}/r/${me}`, mine === e ? null : e) }; return b }));
+  $("whoReacted").textContent = Object.entries(it.r || {}).filter(([p]) => person(p)).map(([p, e]) => `${person(p).name} ${e}`).join("   ");
+  $("react").showModal();
+}
+
+// ---------- профіль і вигляд ----------
+let draft, asked = false;
+function applyLook(d = $("prof").open ? draft : person(me)){
+  const r = document.documentElement.dataset;
+  r.theme = THEMES[d?.theme] ? d.theme : "auto"; r.pattern = PATTERNS[d?.pattern] ? d.pattern : "none"; r.font = FONTS[d?.font] ? d.font : "sans";
+  document.querySelector("meta[name=theme-color]").content = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
+}
+calm.addEventListener("change", render);
+matchMedia("(prefers-color-scheme:dark)").addEventListener("change", () => applyLook());
+function options(box, map, field, deco){
+  $(box).replaceChildren(...Object.entries(map).map(([v, label]) => { const b = el("button", "", label); b.type = "button";
+    b.setAttribute("aria-pressed", draft[field] === v); deco?.(b, v, label);
+    b.onclick = () => { draft[field] = v; for (const x of $(box).children) x.setAttribute("aria-pressed", x === b); applyLook() }; return b }));
+}
+function openProf(){
+  const p = person(me), all = Object.keys(tree.people || {}).filter(person), taken = all.filter(i => i !== me).map(i => person(i).color);
+  const free = Object.keys(COLORS).find(c => !taken.includes(c)) || "#1d4ed8";
+  draft = { name: p?.name || "", color: p?.color || free, theme: p?.theme || "auto", pattern: p?.pattern || "none", font: p?.font || "sans" };
+  $("pname").value = draft.name; $("known").hidden = !!p || !all.length;
+  $("people").replaceChildren(...all.map(i => { const b = el("button", "", person(i).name); b.type = "button";
+    b.onclick = () => { me = i; store.set("me:" + key, me); $("prof").close(); render() }; return b }));
+  options("colors", COLORS, "color", (b, v, l) => { b.textContent = ""; b.style.setProperty("--c", v); b.setAttribute("aria-label", l); b.disabled = taken.includes(v) && v !== draft.color });
+  options("themes", THEMES, "theme", (b, v) => b.dataset.theme = v);
+  options("patterns", PATTERNS, "pattern"); options("fonts", FONTS, "font", (b, v) => { b.dataset.font = v; b.style.fontFamily = "var(--font)" });
+  if (!$("prof").open) $("prof").showModal();
+  $("prof").scrollTop = 0;
+}
+$("me").onclick = openProf;
+$("profNo").onclick = () => $("prof").close();
+$("prof").addEventListener("close", () => applyLook(person(me)));
+$("prof").querySelector("form").onsubmit = e => {
+  const name = $("pname").value.trim(); if (!name) { e.preventDefault(); return }
+  if (!person(me)) { me = rnd(10); store.set("me:" + key, me) }
+  write("people/" + me, { ...draft, name });
+};
+function askMe(){ if (!asked && !person(me)) { asked = true; openProf() } }
+
+// ---------- рулетка ----------
+const seenSpin = {}; let spinAnim;
+function startSpin(){
+  const L = listId; if (!L) return;
+  const ids = items(L).filter(([, i]) => !i.done).map(([id]) => id); if (ids.length < 2) return;
+  const u = () => crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32;
+  for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(u() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]] }
+  const on = ids.slice(0, 12), s = { id: rnd(8), at: Date.now(), ids: on.join(","), win: Math.floor(u() * on.length), j: u() * .7 - .35, of: ids.length };
+  if (me) s.by = me;
+  seenSpin[L] = s.id; write(`lists/${L}/spin`, s); showWheel(L, s);
+}
+function checkSpins(){
+  for (const [id, l] of lists()) {
+    const s = l.spin; if (!s?.id || seenSpin[id] === s.id) continue;
+    seenSpin[id] = s.id;
+    if (s.by === me || Math.abs(Date.now() - s.at) > 20000) continue;
+    const busy = document.querySelector("dialog[open]:not(#wheel)") || $("addText").value;
+    if (listId === id && !busy) showWheel(id, s);
+    else toast(`${person(s.by)?.name || "Хтось"} крутить рулетку: ${l.name}`, () => { if (listId !== id) go(id); showWheel(id, s) }, "Дивитись");
+  }
+}
+function showWheel(L, s){
+  const its = String(s.ids).split(",").map(id => tree.lists[L]?.items?.[id]).filter(i => i && typeof i.t === "string"), n = its.length, win = its[s.win];
+  if (n < 2 || !win || n !== String(s.ids).split(",").length) return;
+  const NS = "http://www.w3.org/2000/svg", mk = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p.append(e); return e };
+  const svg = document.createElementNS(NS, "svg"); svg.setAttribute("viewBox", "-102 -102 204 204"); svg.setAttribute("aria-hidden", "true");
+  const g = mk("g", {}, svg), step = 360 / n, pt = d => { const r = (d - 90) * Math.PI / 180; return `${(100 * Math.cos(r)).toFixed(2)} ${(100 * Math.sin(r)).toFixed(2)}` };
+  its.forEach((it, i) => {
+    const c = person(it.by)?.color || "#5f6d67";
+    const p = mk("path", { d: `M0 0L${pt(i * step)}A100 100 0 0 1 ${pt((i + 1) * step)}Z`, stroke: "var(--card)", "stroke-width": 1.5 }, g);
+    p.style.fill = i % 2 ? `color-mix(in srgb, ${c} 76%, #000)` : c;
+    const chars = [...it.t], t = mk("text", { transform: `rotate(${(i + .5) * step - 90})`, x: 93, "text-anchor": "end", "dominant-baseline": "central", fill: "#fff", "font-size": n > 8 ? 8 : 9.5, "font-weight": 600 }, g);
+    const max = n > 8 ? 15 : 12; t.textContent = chars.length > max ? chars.slice(0, max - 1).join("").trim() + "…" : it.t;
+  });
+  mk("circle", { r: 11, fill: "var(--card)" }, svg);
+  $("stage").replaceChildren(svg); g.style.transformOrigin = "0 0";
+  $("won").textContent = s.of > n ? `На колесі ${n} випадкових із ${s.of}` : ""; $("again").disabled = true;
+  if (!$("wheel").open) $("wheel").showModal();
+  const end = 360 * 6 - (s.win + .5 + (s.j || 0)) * step;
+  spinAnim?.cancel();
+  const a = spinAnim = g.animate([{ transform: "rotate(0deg)" }, { transform: `rotate(${end}deg)` }], { duration: calm.matches ? 1 : 4800, easing: "cubic-bezier(.12,.72,.08,1)", fill: "forwards" });
+  a.onfinish = () => {
+    const by = person(win.by), t = el("div", "", win.t); $("won").replaceChildren(t); if (by) $("won").append(el("small", "", `Ідея: ${by.name}`));
+    $("again").disabled = false;
+    if (!calm.matches) t.animate([{ transform: "scale(.6)", opacity: 0 }, { transform: "scale(1.12)", opacity: 1, offset: .6 }, { transform: "scale(1)" }], { duration: 420, easing: "ease-out" });
+  };
+}
+$("spin").onclick = $("again").onclick = startSpin;
+$("wheelNo").onclick = () => $("wheel").close();
+$("wheel").addEventListener("close", () => { spinAnim?.cancel(); $("stage").replaceChildren(); $("won").textContent = "" });
+
+// ---------- додавання ----------
+const newItem = (t, at) => ({ t, done: false, at, ...(person(me) && { by: me }) });
 $("add").onsubmit = e => {
   e.preventDefault(); const v = $("addText").value.trim(); if (!v) return;
   $("addText").value = "";
-  if (listId) { write(`lists/${listId}/items/${rnd(12)}`, { t: v, done: false, at: Date.now() }) }
+  if (listId) write(`lists/${listId}/items/${rnd(12)}`, newItem(v, Date.now()));
   else { const id = rnd(12); write(`lists/${id}`, { name: v, at: Date.now() }); go(id) }
 };
 $("addText").onpaste = e => { // вставлений багаторядковий текст стає окремими пунктами
   const rows = e.clipboardData.getData("text").split(/\r?\n/).map(s => s.trim().slice(0, 500)).filter(Boolean);
   if (!listId || rows.length < 2) return;
   e.preventDefault(); const now = Date.now();
-  rows.forEach((t, i) => write(`lists/${listId}/items/${rnd(12)}`, { t, done: false, at: now + i }));
+  rows.forEach((t, i) => write(`lists/${listId}/items/${rnd(12)}`, newItem(t, now + i)));
 };
 $("back").onclick = () => history.state?.list ? history.back() : (listId = null, render());
 $("rename").onclick = () => { const id = listId, l = tree.lists[id];
@@ -247,9 +469,9 @@ $("share").onclick = async () => {
 // ---------- запуск ----------
 function start(k){
   key = k; store.set("lastKey", k); history.replaceState(null, "", "#k=" + k);
-  tree = store.get("tree:" + k, {}); outbox = store.get("outbox:" + k, []);
+  tree = store.get("tree:" + k, {}); outbox = store.get("outbox:" + k, []); me = store.get("me:" + k, null);
   $("welcome").hidden = true; $("app").hidden = $("add").hidden = false;
-  render(); connect(); flush();
+  applyLook(); render(); connect(); flush(); if (!BASE) askMe();
 }
 $("create").onclick = () => start(rnd(28));
 $("join").onsubmit = e => { e.preventDefault(); const k = keyFrom($("joinUrl").value); k ? start(k) : toast("Це не схоже на посилання-запрошення") };
