@@ -7,9 +7,9 @@
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Списки">
+<meta name="apple-mobile-web-app-title" content="Tandem">
 <meta name="theme-color" content="#f3f5f1">
-<title>Списки</title>
+<title>Tandem</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f6b52'/%3E%3Cpath d='M18 33l10 10 19-22' fill='none' stroke='white' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <script>
 // ====== ЄДИНЕ НАЛАШТУВАННЯ: адреса Firebase Realtime Database ======
@@ -86,6 +86,9 @@ li.t{background:none;border:0;border-radius:0;align-items:stretch;filter:drop-sh
 .text .name{font-weight:600}
 .by{display:flex;align-items:center;gap:8px;height:22px;color:var(--mute);font-size:14px;margin-top:6px}
 .by>span:first-child{display:flex;align-items:center;gap:6px;min-width:0}
+.by>span:first-child{flex:0 1 auto;max-width:60%}
+.by .g{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--acc)}
+.by .g:empty{display:none}
 .by u{text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .by .ava{width:20px;height:20px;line-height:20px;font-size:11px}
 .old .stub{background:#5f6d67}
@@ -95,6 +98,15 @@ li.t{background:none;border:0;border-radius:0;align-items:stretch;filter:drop-sh
 .ava{display:block;width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;font:700 13px/24px system-ui,sans-serif;text-align:center;flex:none}
 #me .ava{width:34px;height:34px;font-size:17px;line-height:34px;margin:auto}
 .smile{flex:none;color:var(--mute);display:grid;place-items:center;width:48px;height:48px}
+.tags{display:flex;gap:8px}
+#tags{overflow-x:auto;scrollbar-width:none;margin:0 -16px 14px;padding:3px 16px}
+#tags::-webkit-scrollbar{display:none}
+.pick{flex-wrap:wrap}
+.tag{flex:none;min-height:40px;border:1.5px solid var(--line);border-radius:99px;padding:0 14px;background:var(--tile,var(--card));font-size:15px;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:600}
+.tag.plain{background:none;border-style:dashed;color:var(--acc);font-weight:600}
+#add #addTags{overflow-x:auto;scrollbar-width:none;margin:0 auto 10px;padding:3px}
+#update{flex:none;background:var(--acc);color:var(--on);font-weight:600;padding:0 16px;width:100%}
 .sub{display:flex;align-items:center;justify-content:space-between;color:var(--mute);margin:14px 0 4px}
 .empty{color:var(--mute);padding:28px 4px}
 #add{flex:none;background:var(--bar,var(--bg));border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
@@ -109,6 +121,8 @@ dialog h3{margin:18px 0 8px;font-size:15px;color:var(--mute);font-weight:600}
 dialog p{margin:10px 0 0;color:var(--mute);font-size:15px}
 .row{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
 .danger{color:var(--bad);margin-right:auto;font-weight:600;padding:0 8px}
+.row .main{padding:0 14px}
+.row .link,.row .danger{padding:0 5px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
 .opts button{border:2px solid var(--line);border-radius:12px;padding:0 12px}
 .opts [aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
@@ -176,19 +190,19 @@ textarea{font:inherit;color:inherit;width:100%;min-height:84px;resize:none;borde
 <body>
 <div id="scene" aria-hidden="true"><i></i><i></i><svg id="dust" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice"></svg></div>
 <div id="shell">
+<button id="update" hidden></button>
 <main>
   <section id="welcome" hidden>
-    <h1>Спільні списки</h1>
-    <p>Створи простір і надішли посилання другій людині. Усі списки в ньому будуть спільні.</p>
+    <h1>Tandem</h1>
+    <p>Створи простір і надішли посилання другій людині. Усі ідеї в ньому будуть спільні.</p>
     <button class="main" id="create">Створити простір</button>
     <p>Тебе вже запросили? Встав посилання:</p>
     <form id="join"><input id="joinUrl" aria-label="Посилання" autocomplete="off"><button class="main">Відкрити</button></form>
   </section>
   <section id="app" hidden>
     <header>
-      <button class="icon" id="back" aria-label="Назад до списків">←</button>
+      <button class="icon" id="back" aria-label="Назад до ідей">←</button>
       <h1 id="title"></h1>
-      <button class="link" id="rename">Змінити</button>
       <button class="link" id="mode">Рік</button>
       <button class="link" id="share">Запросити</button>
       <button id="me" aria-label="Профіль і вигляд"></button>
@@ -196,6 +210,7 @@ textarea{font:inherit;color:inherit;width:100%;min-height:84px;resize:none;borde
     <div id="listView">
     <div class="bar"><p id="status" role="status"></p><button class="link" id="spin">Рулетка</button></div>
     <button id="skyCard"></button>
+    <div class="tags" id="tags" role="group" aria-label="Мітки"></div>
     <ul id="rows"></ul>
     <div class="sub" id="doneHead" hidden><span id="doneCount"></span><button class="link" id="clear">Прибрати виконані</button></div>
     <ul id="doneRows"></ul>
@@ -204,12 +219,15 @@ textarea{font:inherit;color:inherit;width:100%;min-height:84px;resize:none;borde
     <div id="skyView" hidden></div>
   </section>
 </main>
-<form id="add" hidden><div><input id="addText" maxlength="500" autocomplete="off" enterkeyhint="done"><button class="main">Додати</button></div></form>
+<form id="add" hidden><div class="tags" id="addTags" role="group" aria-label="Мітки нової ідеї" hidden></div><div><input id="addText" placeholder="Нова ідея" aria-label="Нова ідея" maxlength="500" autocomplete="off" enterkeyhint="done"><button class="main">Додати</button></div></form>
 <div id="toast" role="status" hidden><span></span><button></button></div>
 </div>
 
-<dialog id="dlg"><form method="dialog"><h2></h2><input id="dlgText" maxlength="500" autocomplete="off">
+<dialog id="dlg"><form method="dialog"><h2></h2><input id="dlgText" maxlength="500" autocomplete="off"><div id="dlgTagBox"><h3>Мітки</h3><div class="tags pick" id="dlgTags"></div></div>
   <div class="row"><button type="button" class="danger" id="dlgDel">Видалити</button><button type="button" class="link" id="dlgNo">Скасувати</button><button class="main">Зберегти</button></div></form></dialog>
+
+<dialog id="tagDlg"><form method="dialog"><h2></h2><input id="tagName" maxlength="30" autocomplete="off" aria-label="Назва мітки" placeholder="Наприклад, кіно">
+  <div class="row"><button type="button" class="danger" id="tagDel">Видалити</button><button type="button" class="link" id="tagNo">Скасувати</button><button class="main">Зберегти</button></div></form></dialog>
 
 <dialog id="memo"><form method="dialog"><h2 tabindex="-1" autofocus></h2><p id="memoT" style="margin-top:-6px"></p>
   <h3 id="rateL">Твоя оцінка</h3><div id="rate" role="group" aria-labelledby="rateL"></div>
@@ -219,7 +237,7 @@ textarea{font:inherit;color:inherit;width:100%;min-height:84px;resize:none;borde
 
 <dialog id="mem"><h2 tabindex="-1" autofocus></h2><p id="memInfo" style="margin-top:-6px"></p><div id="memWho"></div>
   <div class="row"><button class="link" id="memNo">Закрити</button><button class="main" id="memEdit"></button></div>
-  <div class="more"><button class="link" id="memBack">Повернути у список</button><button class="danger" id="memDel">Видалити</button></div></dialog>
+  <div class="more"><button class="link" id="memBack">Повернути в ідеї</button><button class="danger" id="memDel">Видалити</button></div></dialog>
 
 <dialog id="react"><h2></h2><div id="emo"></div><p id="whoReacted"></p></dialog>
 
@@ -239,7 +257,7 @@ textarea{font:inherit;color:inherit;width:100%;min-height:84px;resize:none;borde
 
 <script>
 "use strict";
-const VERSION = "1.2.0"; // велике оновлення . нова функція . виправлення
+const VERSION = "1.3.0"; // велике оновлення . нова функція . виправлення
 const $ = id => document.getElementById(id);
 const store = {
   get(k, d){ try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } },
@@ -333,28 +351,38 @@ function avatar(p){ const a = el("span", "ava", [...p.name][0].toUpperCase()); a
 // ---------- вигляд ----------
 function status(){
   const s = $("status"); s.className = "";
-  if (!BASE) s.textContent = "Пробний режим: списки лише на цьому пристрої";
+  if (!BASE) s.textContent = "Пробний режим: ідеї лише на цьому пристрої";
   else if (denied) { s.textContent = "База відхилила запит. Перевір правила доступу"; s.className = "bad" }
   else if (!online) s.textContent = outbox.length ? "Немає зв’язку. Зміни надішлються пізніше" : "З’єднання…";
   else s.textContent = outbox.length ? "Зберігаю…" : "Синхронізовано";
 }
 const sorted = (o, f) => Object.entries(o || {}).filter(([, v]) => v && typeof v[f] === "string").sort((a, b) => (a[1].at || 0) - (b[1].at || 0) || (a[0] < b[0] ? -1 : 1));
 const lists = () => sorted(tree.lists, "name");
-const items = id => sorted(tree.lists?.[id]?.items, "t");
+// Ідеї лежать у lists/<розділ>/items. Розділи з версій до 1.3.0 тепер працюють як мітки, нові ідеї йдуть у розділ main
+const MAIN = "main", nameOf = o => o && typeof o.name === "string" && !o.gone ? o.name : "";
+const ideas = () => lists().flatMap(([L, l]) => sorted(l.items, "t").map(([id, it]) => ({ id, it, L }))).sort((a, b) => (a.it.at || 0) - (b.it.at || 0) || (a.id < b.id ? -1 : 1));
+const find = id => { for (const [L, l] of lists()) if (typeof l.items?.[id]?.t === "string") return { id, it: l.items[id], L } };
+const tagName = id => id === MAIN ? "" : nameOf(tree.tags?.[id]) || nameOf(tree.lists?.[id]);
+const allTags = () => [...Object.keys(tree.lists || {}), ...Object.keys(tree.tags || {})].filter(tagName).map(id => [id, tagName(id)]).sort((a, b) => a[1].localeCompare(b[1], "uk"));
+const tagsOf = (it, L) => (typeof it.g === "string" ? it.g.split(",") : [L]).filter(tagName);
+function ensureMain(){ if (!tree.lists?.[MAIN]?.name) { write(`lists/${MAIN}/name`, "Ідеї"); write(`lists/${MAIN}/at`, 0) } }
+let filter = null, fresh = new Set(); // fresh – мітки ідеї, яку зараз пишуть
 function el(tag, cls, text){ const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e }
 const setText = (e, t) => { if (e.textContent !== t) e.textContent = t };
 
 // Рядки живуть між перемальовками, тому зміни можна анімувати
 let nodes = new Map(), view = null; const leaving = new Map();
 const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.6l-6.3 3.6 1.5-7.1L1.8 9.2l7.2-.8z"/></svg>';
-function makeItem(id){
-  const li = el("li", "t"), body = el("div", "body"), t = el("button", "text"), s = el("span", "name"), row = el("span", "by"), by = el("span"), chips = el("span", "chips"), r = el("button", "smile"), stub = el("button", "stub");
+function makeItem(id, L){
+  const li = el("li", "t"), body = el("div", "body"), t = el("button", "text"), s = el("span", "name"), row = el("span", "by"), by = el("span"), g = el("span", "g"), chips = el("span", "chips"), r = el("button", "smile"), stub = el("button", "stub");
   r.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1.8 2.3 5.2 2.3 7 0M9 9.6v.2M15 9.6v.2"/></svg>';
   r.setAttribute("aria-label", "Реакція"); stub.innerHTML = STAR; const lab = el("span"); stub.append(lab);
-  row.append(by, chips); t.append(s, row); body.append(t, r); li.append(body, stub);
-  const L = listId, base = `lists/${L}/items/${id}`, cur = () => tree.lists?.[L]?.items?.[id];
+  row.append(by, g, chips); t.append(s, row); body.append(t, r); li.append(body, stub);
+  const base = `lists/${L}/items/${id}`, cur = () => tree.lists?.[L]?.items?.[id];
   stub.onclick = () => cur() && openMemo(id, L);
-  t.onclick = () => { const it = cur(); if (it) edit("Змінити ідею", it.t, v => cur() && write(base + "/t", v), () => cur() && remove(base, cur(), "Ідею видалено")) };
+  t.onclick = () => { const it = cur(); if (!it) return;
+    const was = tagsOf(it, L).join(","), set = new Set(was.split(",").filter(Boolean)); pickTags("dlgTags", set);
+    edit("Змінити ідею", it.t, v => { const c = cur(); if (!c) return; if (v !== c.t) write(base + "/t", v); const now = [...set].join(","); if (now !== was) write(base + "/g", now) }, () => cur() && remove(base, cur(), "Ідею видалено"), true) };
   r.onclick = () => cur() && openReact(base, cur);
   li.tear = () => { // корінець відривається й падає, квиток злітає
     stub.animate([{ transform: "none" }, { transform: "rotate(9deg) translate(5px,0)", offset: .3 }, { transform: "rotate(38deg) translate(50px,130px)", opacity: 0 }], { duration: 800, easing: "ease-in", fill: "forwards" });
@@ -366,6 +394,7 @@ function makeItem(id){
     stub.setAttribute("aria-label", `${lab.textContent} ${it.t}`);
     const sig = p ? p.name + p.color : "-";
     if (li.sig !== sig) { li.sig = sig; by.replaceChildren(...p ? [avatar(p), el("u", "", p.name)] : [el("u", "", "без автора")]) }
+    setText(g, tagsOf(it, L).map(tagName).join(", "));
     const rs = Object.entries(it.r || {}).filter(([p, e]) => person(p) && EMOJI.includes(e)), rsig = JSON.stringify(rs) + rs.map(([p]) => person(p).color);
     if (li.rsig !== rsig) {
       const old = li.rs || {};
@@ -377,48 +406,38 @@ function makeItem(id){
   };
   return li;
 }
-function makeList(id){
-  const li = el("li"), b = el("button", "open"), n = el("b"), c = el("span");
-  b.append(n, c); li.append(b); b.onclick = () => go(id);
-  li.update = l => { const all = items(id), left = all.filter(([, i]) => !i.done).length;
-    setText(n, l.name); setText(c, left ? `${left} ${plural(left, "ідея", "ідеї", "ідей")}` : "порожній") };
-  return li;
-}
 const plural = (n, a, b, c) => n % 10 === 1 && n % 100 !== 11 ? a : n % 10 > 1 && n % 10 < 5 && (n % 100 < 10 || n % 100 > 20) ? b : c;
 function place(ul, els){
   els.forEach((e, i) => { if (ul.children[i] !== e) ul.insertBefore(e, ul.children[i] || null) });
   while (ul.children.length > els.length) ul.lastChild.remove();
 }
 function render(){
-  if (listId && listId !== "sky" && !tree.lists?.[listId]?.name) listId = null;
   const sky = listId === "sky"; showSky(sky); if (sky) { view = "sky"; nodes = new Map(); leaving.clear(); return renderSky() }
-  const L = listId && tree.lists[listId], same = view === (listId || "home"), move = same && !calm.matches;
-  if (!same) { nodes = new Map(); leaving.clear(); view = listId || "home" }
-  $("title").textContent = L ? L.name : "Списки";
-  $("back").hidden = $("rename").hidden = !L; $("share").hidden = $("me").hidden = !!L; $("mode").hidden = true;
-  $("addText").placeholder = L ? "Нова ідея" : "Назва нового списку";
-  $("addText").setAttribute("aria-label", $("addText").placeholder);
-  const mine = person(me) || { name: "?", color: "#5f6d67" }; $("me").replaceChildren(avatar(mine));
+  if (filter && !tagName(filter)) filter = null;
+  const now = "home" + (filter || ""), move = view === now && !calm.matches;
+  if (view !== now) { nodes = new Map(); leaving.clear(); view = now }
+  $("title").textContent = "Наші ідеї"; $("back").hidden = $("mode").hidden = true; $("share").hidden = $("me").hidden = false;
+  const mine = person(me) || { name: "?", color: "#5f6d67" }; $("me").replaceChildren(avatar(mine)); drawTags();
+  const all = ideas(), list = filter ? all.filter(e => tagsOf(e.it, e.L).includes(filter)) : all;
 
   const focus = document.activeElement, was = new Map();
   if (move) for (const [id, n] of nodes) was.set(id, n.getBoundingClientRect().top);
   const next = new Map(), open = [], done = [];
-  for (const [id, v] of L ? items(listId) : lists()) {
-    const fresh = !nodes.has(id), n = nodes.get(id) || (L ? makeItem(id) : makeList(id));
+  for (const { id, it: v, L } of list) {
+    const fresh = !nodes.has(id), n = nodes.get(id) || makeItem(id, L);
     n.update(v, fresh); next.set(id, n);
-    (L && v.done ? done : open).push(n);
+    (v.done ? done : open).push(n);
   }
-  if (move && L) for (const [id, n] of nodes) if (!next.has(id) && !leaving.has(id) && tree.sky?.[id] && n.parentElement === $("rows")) {
+  if (move) for (const [id, n] of nodes) if (!next.has(id) && !leaving.has(id) && tree.sky?.[id] && n.parentElement === $("rows")) {
     leaving.set(id, { n, i: [...$("rows").children].indexOf(n) }); n.tear();
     setTimeout(() => { if (leaving.delete(id)) render() }, 1000);
   }
   for (const { n, i } of [...leaving.values()].sort((a, b) => a.i - b.i)) open.splice(i, 0, n);
   nodes = next; place($("rows"), open); place($("doneRows"), done);
   $("doneHead").hidden = !done.length; $("doneCount").textContent = `Виконані раніше: ${done.length}`;
-  $("skyCard").hidden = !!L; if (!L) drawCard();
-  $("spin").hidden = !L || items(listId).filter(([, i]) => !i.done).length < 2;
+  drawCard(); $("spin").hidden = list.filter(e => !e.it.done).length < 2;
   $("empty").hidden = open.length + done.length > 0;
-  $("empty").textContent = L ? "Тут поки порожньо. Додай першу ідею внизу." : "Списків ще немає. Напиши назву першого внизу.";
+  $("empty").textContent = filter ? `З міткою «${tagName(filter)}» ідей поки немає.` : "Тут поки порожньо. Напиши першу ідею внизу.";
   if (move) for (const [id, n] of nodes) {
     n.anim?.cancel();
     if (!was.has(id)) n.anim = n.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: "ease-out" });
@@ -427,14 +446,39 @@ function render(){
   if (focus !== document.activeElement && focus?.isConnected) focus.focus({ preventScroll: true });
   status();
 }
-function go(id){ // кнопка «назад» на телефоні повертає до переліку
-  history.pushState({ list: id }, ""); listId = id; $("addText").value = ""; render(); document.querySelector("main").scrollTop = 0;
+// ---------- мітки ----------
+function chip(text, on, fn, cls = ""){ const b = el("button", "tag " + cls, text); b.type = "button"; if (on !== null) b.setAttribute("aria-pressed", on); b.onpointerdown = e => { if (document.activeElement === $("addText")) e.preventDefault() }; b.onclick = fn; return b } // клавіатура не ховається, коли вибираєш мітку
+let tagSig;
+function drawTags(){
+  const all = allTags(), sig = JSON.stringify([all, filter]); if (sig === tagSig) return; tagSig = sig;
+  const x = $("tags").scrollLeft; $("tags").hidden = !all.length;
+  $("tags").replaceChildren(chip("Усі", !filter, () => setFilter(null)), ...all.map(([id, n]) => chip(n, filter === id, () => setFilter(filter === id ? null : id))), ...filter ? [chip("Змінити мітку", null, () => tagDialog(filter), "plain")] : []);
+  $("tags").scrollLeft = x; drawFresh();
 }
-addEventListener("popstate", e => { if (keyFrom(location.hash) !== key) return location.reload(); listId = e.state?.list || null; render() });
+function setFilter(id){ filter = id; fresh = new Set(id ? [id] : []); render(); drawFresh() }
+function pickTags(box, set){
+  $(box).replaceChildren(...allTags().map(([id, n]) => { const b = chip(n, set.has(id), () => { set.has(id) ? set.delete(id) : set.add(id); b.setAttribute("aria-pressed", set.has(id)) }); return b }),
+    chip("+ Мітка", null, () => tagDialog(null, id => { set.add(id); pickTags(box, set) }), "plain"));
+}
+function drawFresh(){ const on = !!$("addText").value; $("addTags").hidden = !on; if (on) pickTags("addTags", fresh) }
+$("addText").addEventListener("input", () => { if ($("addTags").hidden !== !$("addText").value) drawFresh() });
+let tagId, tagDone;
+function tagDialog(id, fn){ tagId = id; tagDone = fn; $("tagDlg").querySelector("h2").textContent = id ? "Змінити мітку" : "Нова мітка"; $("tagName").value = id ? tagName(id) : ""; $("tagDel").hidden = !id; $("tagDlg").showModal() }
+const tagPath = id => nameOf(tree.tags?.[id]) ? "tags/" + id : "lists/" + id;
+$("tagDlg").querySelector("form").onsubmit = () => {
+  const n = $("tagName").value.trim(); if (!n) return;
+  if (tagId) { if (tagName(tagId)) write(tagPath(tagId) + "/name", n); return }
+  let id = allTags().find(([, x]) => x.toLowerCase() === n.toLowerCase())?.[0]; if (!id) { id = rnd(10); write("tags/" + id, { name: n, at: Date.now() }) }
+  tagDone?.(id);
+};
+$("tagNo").onclick = () => $("tagDlg").close();
+$("tagDel").onclick = () => { const p = tagPath(tagId); $("tagDlg").close(); write(p + "/gone", true); toast("Мітку видалено, ідеї лишилися", () => write(p + "/gone", null)) };
+
+addEventListener("popstate", e => { if (keyFrom(location.hash) !== key) return location.reload(); listId = e.state?.list === "sky" ? "sky" : null; render() });
 addEventListener("hashchange", () => { if (keyFrom(location.hash) !== key) location.reload() });
 
 let onSave, onDel;
-function edit(title, val, s, d){ $("dlg").querySelector("h2").textContent = title; $("dlgText").value = val; onSave = s; onDel = d; $("dlg").showModal() }
+function edit(title, val, s, d, tags = false){ $("dlgTagBox").hidden = !tags; $("dlg").querySelector("h2").textContent = title; $("dlgText").value = val; onSave = s; onDel = d; $("dlg").showModal() }
 $("dlg").querySelector("form").onsubmit = () => { const v = $("dlgText").value.trim(); if (v) onSave(v) };
 $("dlgNo").onclick = () => $("dlg").close();
 $("dlgDel").onclick = () => { $("dlg").close(); onDel() };
@@ -464,8 +508,8 @@ function openMemo(id, L){
   if (!person(me)) return openProf();
   const it = tree.lists[L].items[id];
   memo("Зробили!", it.t, 0, "", localDay(), "Запалити зірку", (m, n, d) => {
-    const c = tree.lists?.[L]?.items?.[id]; if (!c) return toast("Цю ідею вже прибрали зі списку");
-    const [x, y] = freeSpot(d.slice(0, 7)), s = { t: c.t, d, at: Date.now(), x, y, lid: L, list: tree.lists[L].name, doneBy: me, iat: c.at || 0 };
+    const c = tree.lists?.[L]?.items?.[id]; if (!c) return toast("Цю ідею вже прибрали");
+    const [x, y] = freeSpot(d.slice(0, 7)), s = { t: c.t, d, at: Date.now(), x, y, lid: L, g: tagsOf(c, L).join(","), doneBy: me, iat: c.at || 0 };
     if (c.by) s.by = c.by; if (c.r) s.r = c.r; if (m) s.m = { [me]: m }; if (n) s.n = { [me]: n };
     const tearing = !c.done && !calm.matches;
     write("sky/" + id, s); write(`lists/${L}/items/${id}`, null); // саме в такому порядку, щоб нічого не загубити
@@ -477,13 +521,13 @@ function openMem(id){
   const s = tree.sky?.[id]; if (!s) return; memId = id;
   const [Y, M, D] = s.d.split("-"), by = person(s.by);
   $("mem").querySelector("h2").textContent = s.t;
-  $("memInfo").textContent = [new Date(+Y, M - 1, +D).toLocaleDateString("uk", { day: "numeric", month: "long", year: "numeric" }), by && `ідея: ${by.name}`].filter(Boolean).join(", ");
+  $("memInfo").textContent = [new Date(+Y, M - 1, +D).toLocaleDateString("uk", { day: "numeric", month: "long", year: "numeric" }), by && `ідея: ${by.name}`, ...String(s.g || "").split(",").map(tagName)].filter(Boolean).join(", ");
   $("memWho").replaceChildren(...Object.keys(tree.people || {}).filter(p => person(p) && (mark(s.m?.[p]) || s.n?.[p] || EMOJI.includes(s.r?.[p]))).map(p => {
     const w = el("div", "who"), b = el("div"), P = person(p), k = mark(s.m?.[p]), top = el("div", "", P.name + (EMOJI.includes(s.r?.[p]) ? " " + s.r[p] : "") + " ");
     if (k) { const m = el("span", "m", "★".repeat(k)); m.setAttribute("role", "img"); m.setAttribute("aria-label", `${k} з 5`); top.append(m) }
     b.append(top); if (s.n?.[p]) b.append(el("div", "", String(s.n[p]))); w.append(avatar(P), b); return w }));
   $("memEdit").textContent = me && (s.n?.[me] || s.m?.[me]) ? "Змінити моє" : "Додати моє";
-  $("memBack").hidden = !tree.lists?.[s.lid]?.name; if (!$("mem").open) $("mem").showModal();
+  if (!$("mem").open) $("mem").showModal();
 }
 $("memNo").onclick = () => $("mem").close();
 $("memEdit").onclick = () => { const id = memId, s = tree.sky?.[id]; $("mem").close(); if (!s) return; if (!person(me)) return openProf();
@@ -492,9 +536,10 @@ $("memEdit").onclick = () => { const id = memId, s = tree.sky?.[id]; $("mem").cl
     month = d.slice(0, 7); render(); openMem(id) }) };
 $("memDel").onclick = () => { $("mem").close(); if (tree.sky?.[memId]) remove("sky/" + memId, tree.sky[memId], "Спогад видалено") };
 $("memBack").onclick = () => { const id = memId, s = structuredClone(tree.sky?.[id]); $("mem").close(); if (!s) return;
-  const it = { t: s.t, done: false, at: s.iat || s.at }; if (s.by) it.by = s.by; if (s.r) it.r = s.r;
-  write(`lists/${s.lid}/items/${id}`, it); write("sky/" + id, null);
-  toast("Ідея знову у списку", () => { write("sky/" + id, s); write(`lists/${s.lid}/items/${id}`, null) }) };
+  const lid = tree.lists?.[s.lid]?.name ? s.lid : MAIN; if (lid === MAIN) ensureMain();
+  const it = { t: s.t, done: false, at: s.iat || s.at }; if (typeof s.g === "string") it.g = s.g; if (s.by) it.by = s.by; if (s.r) it.r = s.r;
+  write(`lists/${lid}/items/${id}`, it); write("sky/" + id, null);
+  toast("Ідея знову серед квитків", () => { write("sky/" + id, s); write(`lists/${lid}/items/${id}`, null) }) };
 
 // ---------- небо ----------
 const NS = "http://www.w3.org/2000/svg", SW = 360, SH = 440;
@@ -609,7 +654,7 @@ function goSky(m, id){
   render(); document.querySelector("main").scrollTop = 0;
 }
 function renderSky(){
-  $("title").textContent = "Наше небо"; $("back").hidden = $("mode").hidden = false; for (const x of ["rename", "share", "me"]) $(x).hidden = true;
+  $("title").textContent = "Наше небо"; $("back").hidden = $("mode").hidden = false; for (const x of ["share", "me"]) $(x).hidden = true;
   $("mode").textContent = yearMode ? "Місяць" : "Рік"; status();
   const today = localDay().slice(0, 7), first = stars().map(([, s]) => s.d.slice(0, 7)).sort()[0] || today, last = month > today ? month : today, box = $("skyView");
   const list = starsOf(month), sig = JSON.stringify([yearMode, month, first, last, tree.sky, tree.skyNames, tree.people]); if (drawn?.sig === sig) return;
@@ -702,28 +747,23 @@ $("prof").querySelector("form").onsubmit = e => {
 function askMe(){ if (!asked && !person(me)) { asked = true; openProf() } }
 
 // ---------- рулетка ----------
-const seenSpin = {}; let spinAnim;
+let seenSpin, spinAnim;
 function startSpin(){
-  const L = listId; if (!L) return;
-  const ids = items(L).filter(([, i]) => !i.done).map(([id]) => id); if (ids.length < 2) return;
+  const ids = ideas().filter(e => !e.it.done && (!filter || tagsOf(e.it, e.L).includes(filter))).map(e => e.id); if (ids.length < 2) return $("wheel").close();
   const u = () => crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32;
   for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(u() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]] }
   const on = ids.slice(0, 12), s = { id: rnd(8), at: Date.now(), ids: on.join(","), win: Math.floor(u() * on.length), j: u() * .7 - .35, of: ids.length };
-  if (me) s.by = me;
-  seenSpin[L] = s.id; write(`lists/${L}/spin`, s); showWheel(L, s);
+  if (me) s.by = me; if (filter) s.f = tagName(filter);
+  seenSpin = s.id; write("spin", s); showWheel(s);
 }
 function checkSpins(){
-  for (const [id, l] of lists()) {
-    const s = l.spin; if (!s?.id || seenSpin[id] === s.id) continue;
-    seenSpin[id] = s.id;
-    if (s.by === me || Math.abs(Date.now() - s.at) > 20000) continue;
-    const busy = document.querySelector("dialog[open]:not(#wheel)") || $("addText").value;
-    if (listId === id && !busy) showWheel(id, s);
-    else toast(`${person(s.by)?.name || "Хтось"} крутить рулетку: ${l.name}`, () => { if (listId !== id) go(id); showWheel(id, s) }, "Дивитись");
-  }
+  const s = tree.spin; if (!s?.id || seenSpin === s.id) return;
+  seenSpin = s.id; if (s.by === me || Math.abs(Date.now() - s.at) > 20000) return;
+  if (listId !== "sky" && !document.querySelector("dialog[open]:not(#wheel)") && !$("addText").value) showWheel(s);
+  else toast(`${person(s.by)?.name || "Хтось"} крутить рулетку`, () => showWheel(s), "Дивитись");
 }
-function showWheel(L, s){
-  const its = String(s.ids).split(",").map(id => tree.lists[L]?.items?.[id]).filter(i => i && typeof i.t === "string"), n = its.length, win = its[s.win];
+function showWheel(s){
+  const its = String(s.ids).split(",").map(id => find(id)?.it).filter(Boolean), n = its.length, win = its[s.win];
   if (n < 2 || !win || n !== String(s.ids).split(",").length) return;
   const svg = document.createElementNS(NS, "svg"); svg.setAttribute("viewBox", "-102 -102 204 204"); svg.setAttribute("aria-hidden", "true");
   const g = mk("g", {}, svg), step = 360 / n, pt = d => { const r = (d - 90) * Math.PI / 180; return `${(100 * Math.cos(r)).toFixed(2)} ${(100 * Math.sin(r)).toFixed(2)}` };
@@ -735,6 +775,7 @@ function showWheel(L, s){
     const max = n > 8 ? 15 : 12; t.textContent = chars.length > max ? chars.slice(0, max - 1).join("").trim() + "…" : it.t;
   });
   mk("circle", { r: 11, fill: "var(--card)" }, svg);
+  $("wheel").querySelector("h2").textContent = typeof s.f === "string" && s.f ? `Рулетка: ${s.f}` : "Рулетка";
   $("stage").replaceChildren(svg); g.style.transformOrigin = "0 0";
   $("won").textContent = s.of > n ? `На колесі ${n} випадкових із ${s.of}` : ""; $("again").disabled = true;
   if (!$("wheel").open) $("wheel").showModal();
@@ -752,34 +793,45 @@ $("wheelNo").onclick = () => $("wheel").close();
 $("wheel").addEventListener("close", () => { spinAnim?.cancel(); $("stage").replaceChildren(); $("won").textContent = "" });
 
 // ---------- додавання ----------
-const newItem = (t, at) => ({ t, done: false, at, ...(person(me) && { by: me }) });
+const newItem = (t, at) => ({ t, done: false, at, g: [...fresh].filter(tagName).join(","), ...(person(me) && { by: me }) });
 $("add").onsubmit = e => {
   e.preventDefault(); const v = $("addText").value.trim(); if (!v) return;
-  $("addText").value = "";
-  if (listId) { const id = rnd(12); write(`lists/${listId}/items/${id}`, newItem(v, Date.now())); nodes.get(id)?.scrollIntoView({ block: "nearest" }) }
-  else { const id = rnd(12); write(`lists/${id}`, { name: v, at: Date.now() }); go(id) }
+  const id = rnd(12); ensureMain(); $("addText").value = "";
+  write(`lists/${MAIN}/items/${id}`, newItem(v, Date.now())); fresh = new Set(filter ? [filter] : []); drawFresh(); nodes.get(id)?.scrollIntoView({ block: "nearest" });
 };
 $("addText").onpaste = e => { // вставлений багаторядковий текст стає окремими пунктами
   const rows = e.clipboardData.getData("text").split(/\r?\n/).map(s => s.trim().slice(0, 500)).filter(Boolean);
-  if (!listId || rows.length < 2) return;
-  e.preventDefault(); const now = Date.now();
-  rows.forEach((t, i) => write(`lists/${listId}/items/${rnd(12)}`, newItem(t, now + i)));
+  if (rows.length < 2) return;
+  e.preventDefault(); ensureMain(); const now = Date.now();
+  rows.forEach((t, i) => write(`lists/${MAIN}/items/${rnd(12)}`, newItem(t, now + i)));
 };
 $("back").onclick = () => history.state?.list ? history.back() : (listId = null, render());
-$("rename").onclick = () => { const id = listId, l = tree.lists[id];
-  edit("Змінити список", l.name, v => write(`lists/${id}/name`, v), () => { $("back").click(); remove(`lists/${id}`, l, "Список видалено") }) };
 $("clear").onclick = () => {
-  const id = listId, d = items(id).filter(([, i]) => i.done).map(([k, i]) => [k, structuredClone(i)]);
-  d.forEach(([k]) => write(`lists/${id}/items/${k}`, null));
-  toast(`Прибрано: ${d.length}`, () => d.forEach(([k, i]) => write(`lists/${id}/items/${k}`, i)));
+  const d = ideas().filter(e => e.it.done && (!filter || tagsOf(e.it, e.L).includes(filter))).map(e => [`lists/${e.L}/items/${e.id}`, structuredClone(e.it)]);
+  d.forEach(([p]) => write(p, null)); toast(`Прибрано: ${d.length}`, () => d.forEach(([p, i]) => write(p, i)));
 };
 $("share").onclick = async () => {
   const url = location.href;
-  try { if (navigator.share) await navigator.share({ title: "Спільні списки", url }); else { await navigator.clipboard.writeText(url); toast("Посилання скопійовано") } }
+  try { if (navigator.share) await navigator.share({ title: "Tandem", url }); else { await navigator.clipboard.writeText(url); toast("Посилання скопійовано") } }
   catch (e) { if (e.name !== "AbortError") prompt("Скопіюй посилання:", url) }
 };
 
+// ---------- нова версія ----------
+let checkedAt = 0;
+async function checkVersion(){
+  if (Date.now() - checkedAt < 60000 || !location.protocol.startsWith("http")) return; checkedAt = Date.now();
+  try {
+    const text = await (await fetch(location.href.split("#")[0], { cache: "reload" })).text(), v = (text.match(/const VERSION = "(\d+\.\d+\.\d+)"/) || [])[1]; if (!v) return;
+    const a = v.split(".").map(Number), b = VERSION.split(".").map(Number), i = a.findIndex((x, k) => x !== b[k]);
+    $("update").hidden = i < 0 || a[i] < b[i]; $("update").textContent = `Є нова версія ${v}. Оновити`;
+  } catch {}
+}
+$("update").onclick = () => location.reload();
+document.addEventListener("visibilitychange", () => { if (!document.hidden) checkVersion() });
+setInterval(() => { if (!document.hidden) checkVersion() }, 600000);
+
 // ---------- запуск ----------
+checkVersion();
 $("ver").textContent = "Версія " + VERSION;
 function start(k){
   key = k; store.set("lastKey", k); history.replaceState(null, "", "#k=" + k);
