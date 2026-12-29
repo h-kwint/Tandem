@@ -50,17 +50,24 @@ li{scroll-margin:70px 0 8px;display:flex;align-items:center;background:var(--car
 .open{flex:1;display:flex;align-items:center;gap:12px;text-align:left;padding:14px 16px;min-width:0}
 .open b{flex:1;font-weight:600;overflow-wrap:anywhere;min-width:0}
 .open span{color:var(--mute)}
-.check{width:52px;height:52px;display:grid;place-items:center;flex:none}
-.check i{width:26px;height:26px;border:2.5px solid var(--by);border-radius:8px;display:grid;place-items:center;transition:background .2s,border-color .2s}
-.check svg{width:17px;stroke:#fff;stroke-dasharray:16;stroke-dashoffset:16;transition:stroke-dashoffset .3s .08s ease-out}
-.done .check i{background:var(--did);border-color:var(--did)}
-.done .check svg{stroke-dashoffset:0}
-.text{flex:1;text-align:left;padding:12px 8px 12px 0;overflow-wrap:anywhere;min-width:0}
-.text>span:first-child{background:linear-gradient(currentColor,currentColor) 0 55%/0 1.5px no-repeat;transition:background-size .5s .1s ease-out,color .4s}
-.done .text>span:first-child{background-size:100% 1.5px;color:var(--mute)}
-.chips{display:flex;gap:6px;margin-top:6px}
+li.t{background:none;border:0;border-radius:0;align-items:stretch;filter:drop-shadow(0 1px 1px #0002);margin-bottom:10px}
+/* квиток: тіло й корінець із вирізами на лінії відриву */
+.body{flex:1;min-width:0;display:flex;align-items:center;background:var(--card);border-radius:14px 0 0 14px;--n:radial-gradient(circle 9px at 100% 0,#0000 96%,#000);-webkit-mask:var(--n),radial-gradient(circle 9px at 100% 100%,#0000 96%,#000);-webkit-mask-composite:source-in;mask:var(--n),radial-gradient(circle 9px at 100% 100%,#0000 96%,#000);mask-composite:intersect}
+.stub{flex:none;width:86px;min-height:76px;background:var(--by);color:#fff;font-size:14px;font-weight:700;border-radius:0 14px 14px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transform-origin:0 100%;--n:radial-gradient(circle 9px at 0 0,#0000 96%,#000);-webkit-mask:var(--n),radial-gradient(circle 9px at 0 100%,#0000 96%,#000);-webkit-mask-composite:source-in;mask:var(--n),radial-gradient(circle 9px at 0 100%,#0000 96%,#000);mask-composite:intersect;position:relative}
+.stub::before{content:"";position:absolute;left:0;top:14px;bottom:14px;border-left:2px dashed #ffffffb0}
+.stub svg{width:22px;fill:currentColor}
+.t button:focus-visible{outline-offset:-5px}
+.stub:focus-visible{outline-color:#fff}
+.text{flex:1;text-align:left;padding:12px 4px 12px 16px;overflow-wrap:anywhere;min-width:0}
+.text .name{font-weight:600}
+.by{display:flex;align-items:center;gap:8px;height:22px;color:var(--mute);font-size:14px;margin-top:6px}
+.by>span:first-child{display:flex;align-items:center;gap:6px;min-width:0}
+.by u{text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.by .ava{width:20px;height:20px;line-height:20px;font-size:11px}
+.old .stub{background:#5f6d67}
+.chips{display:flex;gap:4px;flex:none}
 .chips:empty{display:none}
-.chips span{border:2px solid var(--c);border-radius:99px;padding:1px 8px;font-size:15px;line-height:1.4}
+.chips span{border:1.5px solid var(--c);border-radius:99px;padding:0 6px;font-size:13px;line-height:19px}
 .ava{display:block;width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;font:700 13px/24px system-ui,sans-serif;text-align:center;flex:none}
 #me .ava{width:34px;height:34px;font-size:17px;line-height:34px;margin:auto}
 .smile{flex:none;color:var(--mute);display:grid;place-items:center;width:48px;height:48px}
@@ -98,16 +105,55 @@ dialog p{margin:10px 0 0;color:var(--mute);font-size:15px}
 #won{min-height:64px;margin-top:14px;font-size:22px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
 #won small{display:block;font-size:15px;font-weight:400;color:var(--mute);margin-top:4px}
 #wheel .row{justify-content:center}
+textarea{font:inherit;color:inherit;width:100%;min-height:84px;resize:none;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:11px 14px}
+#rate{display:flex}
+#rate button{width:48px;height:48px;display:grid;place-items:center;color:var(--line)}
+#rate svg{width:34px;fill:currentColor}
+#rate .on{color:#e0a11b}
+.who{display:flex;gap:10px;margin-top:14px}
+.who div{min-width:0;overflow-wrap:anywhere}
+.who .m{color:#b97f08;letter-spacing:2px}
+[data-theme=forest] .who .m,[data-theme=night] .who .m,[data-theme=cherry] .who .m{color:#f3bd4e}
+@media(prefers-color-scheme:dark){[data-theme=auto] .who .m{color:#f3bd4e}}
+.more{display:flex;justify-content:space-between;margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
+.more .danger{margin:0}
+/* небо */
+#shell{color:var(--ink)}
+#shell.sky{background:var(--bg)}
+#shell.sky header{background:none}
+#shell.sky main{position:relative;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+#shell.sky #app{height:100%;display:flex;flex-direction:column}
+#dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#skyView{flex:1;min-height:0;display:flex;flex-direction:column;touch-action:pan-y}
+#skyView>svg{flex:1;min-height:0;width:100%;overflow:visible;font:12px system-ui,sans-serif}
+#shell.sky main{overflow-x:hidden}
+.nav{display:flex;align-items:center;justify-content:space-between;font-weight:600}
+.nav button:disabled{opacity:.25}
+#cname{align-self:center;font-size:20px;font-weight:600;padding:0 14px;overflow-wrap:anywhere}
+#cnote{text-align:center;color:var(--mute);margin:0 0 6px;font-size:15px}
+.star{cursor:pointer;outline:none}
+.star:focus-visible .hit{stroke:#fff;stroke-width:1.5}
+.tw{animation:tw 3.5s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.25}to{opacity:1}}
+.shoot{animation:shoot 17s linear infinite;opacity:0}
+@keyframes shoot{0%,91%{opacity:0;transform:translate(0,0)}92%{opacity:1}96%,100%{opacity:0;transform:translate(-190px,120px)}}
+.cons{cursor:pointer;outline:none}
+.cons:focus-visible .hit{stroke:#fff;stroke-width:1.5}
+#skyCard{width:100%;display:flex;align-items:center;gap:14px;text-align:left;background:#0e1430;color:#e9ebff;border-radius:16px;padding:10px 16px 10px 10px;margin-bottom:14px;border:1px solid #303a70}
+#skyCard svg{width:112px;height:92px;flex:none}
+#skyCard b{display:block;font-size:19px}
+#skyCard span span{color:#a5add9;font-size:15px}
 #toast{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);border-radius:12px;padding:4px 8px 4px 16px;display:flex;align-items:center;gap:6px;width:max-content;max-width:calc(100vw - 32px);min-height:48px}
 #toast button{font-weight:700;padding:0 10px}
 .main:disabled{opacity:.45;cursor:default}
 #welcome p{color:var(--mute)}
 #welcome form{display:flex;gap:8px;margin-top:8px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <div id="shell">
+<svg id="dust" hidden aria-hidden="true" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice"></svg>
 <main>
   <section id="welcome" hidden>
     <h1>Спільні списки</h1>
@@ -121,22 +167,37 @@ dialog p{margin:10px 0 0;color:var(--mute);font-size:15px}
       <button class="icon" id="back" aria-label="Назад до списків">←</button>
       <h1 id="title"></h1>
       <button class="link" id="rename">Змінити</button>
+      <button class="link" id="mode">Рік</button>
       <button class="link" id="share">Запросити</button>
       <button id="me" aria-label="Профіль і вигляд"></button>
     </header>
+    <div id="listView">
     <div class="bar"><p id="status" role="status"></p><button class="link" id="spin">Рулетка</button></div>
+    <button id="skyCard"></button>
     <ul id="rows"></ul>
     <div class="sub" id="doneHead" hidden><span id="doneCount"></span><button class="link" id="clear">Прибрати виконані</button></div>
     <ul id="doneRows"></ul>
     <p class="empty" id="empty" hidden></p>
+    </div>
+    <div id="skyView" hidden></div>
   </section>
 </main>
 <form id="add" hidden><div><input id="addText" maxlength="500" autocomplete="off" enterkeyhint="done"><button class="main">Додати</button></div></form>
 <div id="toast" role="status" hidden><span></span><button></button></div>
 </div>
 
-<dialog id="dlg"><form method="dialog"><h2></h2><input id="dlgText" maxlength="500" autocomplete="off"><p id="dlgBy"></p>
+<dialog id="dlg"><form method="dialog"><h2></h2><input id="dlgText" maxlength="500" autocomplete="off">
   <div class="row"><button type="button" class="danger" id="dlgDel">Видалити</button><button type="button" class="link" id="dlgNo">Скасувати</button><button class="main">Зберегти</button></div></form></dialog>
+
+<dialog id="memo"><form method="dialog"><h2 tabindex="-1" autofocus></h2><p id="memoT" style="margin-top:-6px"></p>
+  <h3 id="rateL">Твоя оцінка</h3><div id="rate" role="group" aria-labelledby="rateL"></div>
+  <h3><label for="memoN">Як це було? Одне речення на згадку</label></h3><textarea id="memoN" maxlength="300"></textarea>
+  <h3><label for="memoD">Коли</label></h3><input type="date" id="memoD" required>
+  <div class="row"><button type="button" class="link" id="memoNo">Скасувати</button><button class="main" id="memoOk"></button></div></form></dialog>
+
+<dialog id="mem"><h2 tabindex="-1" autofocus></h2><p id="memInfo" style="margin-top:-6px"></p><div id="memWho"></div>
+  <div class="row"><button class="link" id="memNo">Закрити</button><button class="main" id="memEdit"></button></div>
+  <div class="more"><button class="link" id="memBack">Повернути у список</button><button class="danger" id="memDel">Видалити</button></div></dialog>
 
 <dialog id="react"><h2></h2><div id="emo"></div><p id="whoReacted"></p></dialog>
 
@@ -147,13 +208,14 @@ dialog p{margin:10px 0 0;color:var(--mute);font-size:15px}
   <h3>Тема (бачиш лише ти)</h3><div class="opts" id="themes"></div>
   <h3>Тло</h3><div class="opts" id="patterns"></div>
   <div class="row"><button type="button" class="link" id="profNo">Скасувати</button><button class="main">Готово</button></div>
-  <p>Версія 3</p></form></dialog>
+  <p id="ver"></p></form></dialog>
 
 <dialog id="wheel"><h2>Рулетка</h2><div id="stage"></div><div id="won" role="status"></div>
   <div class="row"><button class="link" id="wheelNo">Закрити</button><button class="main" id="again">Ще раз</button></div></dialog>
 
 <script>
 "use strict";
+const VERSION = "1.1.2"; // велике оновлення . нова функція . виправлення
 const $ = id => document.getElementById(id);
 const store = {
   get(k, d){ try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } },
@@ -208,7 +270,7 @@ function connect(){
     const { path, data } = JSON.parse(e.data);
     if (patch) for (const k in data) setAt(path + "/" + k, data[k]); else setAt(path, data);
     for (const op of outbox) setAt(op.path, op.val); // ще не надіслані зміни мають пріоритет
-    denied = false; save(); applyLook(); render(); seen(); checkSpins(); askMe();
+    denied = false; save(); applyLook(); render(); seen(); checkSpins(); checkSky(); askMe();
   };
   src.addEventListener("put", onData(false));
   src.addEventListener("patch", onData(true));
@@ -256,27 +318,27 @@ function el(tag, cls, text){ const e = document.createElement(tag); if (cls) e.c
 const setText = (e, t) => { if (e.textContent !== t) e.textContent = t };
 
 // Рядки живуть між перемальовками, тому зміни можна анімувати
-let nodes = new Map(), view = null; const hold = new Map();
+let nodes = new Map(), view = null; const leaving = new Map();
+const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.6l-6.3 3.6 1.5-7.1L1.8 9.2l7.2-.8z"/></svg>';
 function makeItem(id){
-  const li = el("li"), c = el("button", "check"), t = el("button", "text"), s = el("span"), chips = el("span", "chips"), who = el("span"), r = el("button", "smile");
-  c.innerHTML = '<i><svg viewBox="0 0 16 16" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.5 3.5L13 4.5"/></svg></i>';
+  const li = el("li", "t"), body = el("div", "body"), t = el("button", "text"), s = el("span", "name"), row = el("span", "by"), by = el("span"), chips = el("span", "chips"), r = el("button", "smile"), stub = el("button", "stub");
   r.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1.8 2.3 5.2 2.3 7 0M9 9.6v.2M15 9.6v.2"/></svg>';
-  c.setAttribute("role", "checkbox"); r.setAttribute("aria-label", "Реакція");
-  t.append(s, chips); li.append(c, t, who, r);
-  const L = listId, base = `lists/${L}/items/${id}`, cur = () => tree.lists[L].items[id];
-  c.onclick = () => { const on = !cur().done; if (on && me) write(base + "/doneBy", me); write(base + "/done", on) };
-  t.onclick = () => { const it = cur(), by = person(it.by), did = it.done && person(it.doneBy);
-    edit("Змінити пункт", it.t, v => write(base + "/t", v), () => remove(base, it, "Пункт видалено"), [by && `Ідея: ${by.name}`, did && `Виконання: ${did.name}`].filter(Boolean).join(". ")) };
-  r.onclick = () => openReact(base, cur);
+  r.setAttribute("aria-label", "Реакція"); stub.innerHTML = STAR; const lab = el("span"); stub.append(lab);
+  row.append(by, chips); t.append(s, row); body.append(t, r); li.append(body, stub);
+  const L = listId, base = `lists/${L}/items/${id}`, cur = () => tree.lists?.[L]?.items?.[id];
+  stub.onclick = () => cur() && openMemo(id, L);
+  t.onclick = () => { const it = cur(); if (it) edit("Змінити ідею", it.t, v => cur() && write(base + "/t", v), () => cur() && remove(base, cur(), "Ідею видалено")) };
+  r.onclick = () => cur() && openReact(base, cur);
+  li.tear = () => { // корінець відривається й падає, квиток злітає
+    stub.animate([{ transform: "none" }, { transform: "rotate(9deg) translate(5px,0)", offset: .3 }, { transform: "rotate(38deg) translate(50px,130px)", opacity: 0 }], { duration: 800, easing: "ease-in", fill: "forwards" });
+    body.animate([{ transform: "none", opacity: 1 }, { transform: "none", opacity: 1, offset: .45 }, { transform: "translateY(-90px) scale(.12)", opacity: 0 }], { duration: 1000, easing: "ease-in", fill: "forwards" });
+  };
   li.update = (it, fresh) => {
-    const by = person(it.by), did = person(it.doneBy);
-    li.style.setProperty("--by", by ? by.color : "var(--mute)");
-    li.style.setProperty("--did", did ? did.color : "#5f6d67");
-    const flipped = !fresh && !!it.done !== li.classList.contains("done");
-    li.classList.toggle("done", !!it.done);
-    c.setAttribute("aria-checked", !!it.done); c.setAttribute("aria-label", it.t); setText(s, it.t);
-    const sig = by ? by.name + by.color : "";
-    if (li.sig !== sig) { li.sig = sig; who.replaceChildren(...by ? [avatar(by)] : []) }
+    const p = person(it.by); li.style.setProperty("--by", p ? p.color : "#5f6d67");
+    li.classList.toggle("old", !!it.done); setText(s, it.t); setText(lab, it.done ? "На небо" : "Зробили!");
+    stub.setAttribute("aria-label", `${lab.textContent} ${it.t}`);
+    const sig = p ? p.name + p.color : "-";
+    if (li.sig !== sig) { li.sig = sig; by.replaceChildren(...p ? [avatar(p), el("u", "", p.name)] : [el("u", "", "без автора")]) }
     const rs = Object.entries(it.r || {}).filter(([p, e]) => person(p) && EMOJI.includes(e)), rsig = JSON.stringify(rs) + rs.map(([p]) => person(p).color);
     if (li.rsig !== rsig) {
       const old = li.rs || {};
@@ -285,10 +347,6 @@ function makeItem(id){
         return x }));
       li.rsig = rsig; li.rs = Object.fromEntries(rs);
     }
-    if (flipped && it.done && !calm.matches) {
-      hold.set(id, 1); setTimeout(() => { hold.delete(id); render() }, 950); // дати домалювати галочку, тоді перенести вниз
-      if (it.doneBy !== me && did) li.animate([{ boxShadow: `0 0 0 0 ${did.color}` }, { boxShadow: `0 0 0 5px ${did.color}`, offset: .3 }, { boxShadow: `0 0 0 5px ${did.color}00` }], { duration: 1100 });
-    }
   };
   return li;
 }
@@ -296,20 +354,22 @@ function makeList(id){
   const li = el("li"), b = el("button", "open"), n = el("b"), c = el("span");
   b.append(n, c); li.append(b); b.onclick = () => go(id);
   li.update = l => { const all = items(id), left = all.filter(([, i]) => !i.done).length;
-    setText(n, l.name); setText(c, all.length ? (left ? `залишилось ${left}` : "готово") : "порожній") };
+    setText(n, l.name); setText(c, left ? `${left} ${plural(left, "ідея", "ідеї", "ідей")}` : "порожній") };
   return li;
 }
+const plural = (n, a, b, c) => n % 10 === 1 && n % 100 !== 11 ? a : n % 10 > 1 && n % 10 < 5 && (n % 100 < 10 || n % 100 > 20) ? b : c;
 function place(ul, els){
   els.forEach((e, i) => { if (ul.children[i] !== e) ul.insertBefore(e, ul.children[i] || null) });
   while (ul.children.length > els.length) ul.lastChild.remove();
 }
 function render(){
-  if (listId && !tree.lists?.[listId]?.name) listId = null;
+  if (listId && listId !== "sky" && !tree.lists?.[listId]?.name) listId = null;
+  const sky = listId === "sky"; showSky(sky); if (sky) { view = "sky"; nodes = new Map(); leaving.clear(); return renderSky() }
   const L = listId && tree.lists[listId], same = view === (listId || "home"), move = same && !calm.matches;
-  if (!same) { nodes = new Map(); hold.clear(); view = listId || "home" }
+  if (!same) { nodes = new Map(); leaving.clear(); view = listId || "home" }
   $("title").textContent = L ? L.name : "Списки";
-  $("back").hidden = $("rename").hidden = !L; $("share").hidden = $("me").hidden = !!L;
-  $("addText").placeholder = L ? "Новий пункт" : "Назва нового списку";
+  $("back").hidden = $("rename").hidden = !L; $("share").hidden = $("me").hidden = !!L; $("mode").hidden = true;
+  $("addText").placeholder = L ? "Нова ідея" : "Назва нового списку";
   $("addText").setAttribute("aria-label", $("addText").placeholder);
   const mine = person(me) || { name: "?", color: "#5f6d67" }; $("me").replaceChildren(avatar(mine));
 
@@ -319,13 +379,19 @@ function render(){
   for (const [id, v] of L ? items(listId) : lists()) {
     const fresh = !nodes.has(id), n = nodes.get(id) || (L ? makeItem(id) : makeList(id));
     n.update(v, fresh); next.set(id, n);
-    (L && v.done && !hold.has(id) ? done : open).push(n);
+    (L && v.done ? done : open).push(n);
   }
+  if (move && L) for (const [id, n] of nodes) if (!next.has(id) && !leaving.has(id) && tree.sky?.[id] && n.parentElement === $("rows")) {
+    leaving.set(id, { n, i: [...$("rows").children].indexOf(n) }); n.tear();
+    setTimeout(() => { if (leaving.delete(id)) render() }, 1000);
+  }
+  for (const { n, i } of [...leaving.values()].sort((a, b) => a.i - b.i)) open.splice(i, 0, n);
   nodes = next; place($("rows"), open); place($("doneRows"), done);
-  $("doneHead").hidden = !done.length; $("doneCount").textContent = `Виконано: ${done.length}`;
+  $("doneHead").hidden = !done.length; $("doneCount").textContent = `Виконані раніше: ${done.length}`;
+  $("skyCard").hidden = !!L; if (!L) drawCard();
   $("spin").hidden = !L || items(listId).filter(([, i]) => !i.done).length < 2;
   $("empty").hidden = open.length + done.length > 0;
-  $("empty").textContent = L ? "Тут поки порожньо. Додай перший пункт унизу." : "Списків ще немає. Напиши назву першого внизу.";
+  $("empty").textContent = L ? "Тут поки порожньо. Додай першу ідею внизу." : "Списків ще немає. Напиши назву першого внизу.";
   if (move) for (const [id, n] of nodes) {
     n.anim?.cancel();
     if (!was.has(id)) n.anim = n.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: "ease-out" });
@@ -341,7 +407,7 @@ addEventListener("popstate", e => { if (keyFrom(location.hash) !== key) return l
 addEventListener("hashchange", () => { if (keyFrom(location.hash) !== key) location.reload() });
 
 let onSave, onDel;
-function edit(title, val, s, d, by = ""){ $("dlg").querySelector("h2").textContent = title; $("dlgText").value = val; $("dlgBy").textContent = by; onSave = s; onDel = d; $("dlg").showModal() }
+function edit(title, val, s, d){ $("dlg").querySelector("h2").textContent = title; $("dlgText").value = val; onSave = s; onDel = d; $("dlg").showModal() }
 $("dlg").querySelector("form").onsubmit = () => { const v = $("dlgText").value.trim(); if (v) onSave(v) };
 $("dlgNo").onclick = () => $("dlg").close();
 $("dlgDel").onclick = () => { $("dlg").close(); onDel() };
@@ -353,6 +419,211 @@ function toast(text, act, label = "Повернути"){
   toastTimer = setTimeout(() => t.hidden = true, 6000);
 }
 function remove(path, val, text){ const copy = structuredClone(val); write(path, null); toast(text, () => write(path, copy)) }
+
+// ---------- спогади ----------
+const localDay = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const MONTHS = ["Січень", "Лютий", "Березень", "Квітень", "Травень", "Червень", "Липень", "Серпень", "Вересень", "Жовтень", "Листопад", "Грудень"];
+const mark = v => Number.isInteger(v) && v > 0 && v < 6 ? v : 0;
+let memoRate = 0, memoSave;
+function drawRate(){ [...$("rate").children].forEach((b, i) => { b.className = i < memoRate ? "on" : ""; b.setAttribute("aria-pressed", i + 1 === memoRate) }) }
+for (let i = 1; i < 6; i++) { const b = el("button"); b.type = "button"; b.innerHTML = STAR; b.setAttribute("aria-label", `${i} з 5`); b.onclick = () => { memoRate = memoRate === i ? 0 : i; drawRate() }; $("rate").append(b) }
+function memo(head, title, m, n, d, ok, fn){
+  $("memo").querySelector("h2").textContent = head; $("memoT").textContent = title; memoRate = m; drawRate(); $("memoN").value = n;
+  $("memoD").max = localDay(); $("memoD").value = d; $("memoOk").textContent = ok; memoSave = fn; $("memo").showModal();
+}
+$("memo").querySelector("form").onsubmit = () => memoSave(memoRate, $("memoN").value.trim(), $("memoD").value);
+$("memoNo").onclick = () => $("memo").close();
+function openMemo(id, L){
+  if (!person(me)) return openProf();
+  const it = tree.lists[L].items[id];
+  memo("Зробили!", it.t, 0, "", localDay(), "Запалити зірку", (m, n, d) => {
+    const c = tree.lists?.[L]?.items?.[id]; if (!c) return toast("Цю ідею вже прибрали зі списку");
+    const [x, y] = freeSpot(d.slice(0, 7)), s = { t: c.t, d, at: Date.now(), x, y, lid: L, list: tree.lists[L].name, doneBy: me, iat: c.at || 0 };
+    if (c.by) s.by = c.by; if (c.r) s.r = c.r; if (m) s.m = { [me]: m }; if (n) s.n = { [me]: n };
+    const tearing = !c.done && !calm.matches;
+    write("sky/" + id, s); write(`lists/${L}/items/${id}`, null); // саме в такому порядку, щоб нічого не загубити
+    setTimeout(() => goSky(d.slice(0, 7), id), tearing ? 950 : 0);
+  });
+}
+let memId;
+function openMem(id){
+  const s = tree.sky?.[id]; if (!s) return; memId = id;
+  const [Y, M, D] = s.d.split("-"), by = person(s.by);
+  $("mem").querySelector("h2").textContent = s.t;
+  $("memInfo").textContent = [new Date(+Y, M - 1, +D).toLocaleDateString("uk", { day: "numeric", month: "long", year: "numeric" }), by && `ідея: ${by.name}`].filter(Boolean).join(", ");
+  $("memWho").replaceChildren(...Object.keys(tree.people || {}).filter(p => person(p) && (mark(s.m?.[p]) || s.n?.[p] || EMOJI.includes(s.r?.[p]))).map(p => {
+    const w = el("div", "who"), b = el("div"), P = person(p), k = mark(s.m?.[p]), top = el("div", "", P.name + (EMOJI.includes(s.r?.[p]) ? " " + s.r[p] : "") + " ");
+    if (k) { const m = el("span", "m", "★".repeat(k)); m.setAttribute("role", "img"); m.setAttribute("aria-label", `${k} з 5`); top.append(m) }
+    b.append(top); if (s.n?.[p]) b.append(el("div", "", String(s.n[p]))); w.append(avatar(P), b); return w }));
+  $("memEdit").textContent = me && (s.n?.[me] || s.m?.[me]) ? "Змінити моє" : "Додати моє";
+  $("memBack").hidden = !tree.lists?.[s.lid]?.name; if (!$("mem").open) $("mem").showModal();
+}
+$("memNo").onclick = () => $("mem").close();
+$("memEdit").onclick = () => { const id = memId, s = tree.sky?.[id]; $("mem").close(); if (!s) return; if (!person(me)) return openProf();
+  memo("Мій спогад", s.t, mark(s.m?.[me]), s.n?.[me] || "", s.d, "Зберегти", (m, n, d) => { if (!tree.sky?.[id]) return;
+    if (d !== s.d) write(`sky/${id}/d`, d); if (m !== mark(s.m?.[me])) write(`sky/${id}/m/${me}`, m || null); if (n !== (s.n?.[me] || "")) write(`sky/${id}/n/${me}`, n || null);
+    month = d.slice(0, 7); render(); openMem(id) }) };
+$("memDel").onclick = () => { $("mem").close(); if (tree.sky?.[memId]) remove("sky/" + memId, tree.sky[memId], "Спогад видалено") };
+$("memBack").onclick = () => { const id = memId, s = structuredClone(tree.sky?.[id]); $("mem").close(); if (!s) return;
+  const it = { t: s.t, done: false, at: s.iat || s.at }; if (s.by) it.by = s.by; if (s.r) it.r = s.r;
+  write(`lists/${s.lid}/items/${id}`, it); write("sky/" + id, null);
+  toast("Ідея знову у списку", () => { write("sky/" + id, s); write(`lists/${s.lid}/items/${id}`, null) }) };
+
+// ---------- небо ----------
+const NS = "http://www.w3.org/2000/svg", SW = 360, SH = 440;
+const mk = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p?.append(e); return e };
+const LIGHT = { "#c2410c": "#ff9a5c", "#be185d": "#ff7eb6", "#7c3aed": "#b79bff", "#1d4ed8": "#7da7ff", "#0f766e": "#5fe0cf", "#4d7c0f": "#b5e061", "#a16207": "#ffd15c", "#b91c1c": "#ff8a80" };
+const NAMES = ["Сонного Лиса", "Малого Равлика", "Танцюючого Чайника", "Рудого Кота", "Паперового Дракона", "Мандрівного Їжака", "Великої Канапки", "Кришталевого Карася", "Веселої Сови", "Золотого Велосипеда", "Хороброго Горобця", "Лінивого Кита", "Дощової Парасолі", "Місячного Зайця", "Останнього Вареника", "Космічної Чаплі"];
+let month = localDay().slice(0, 7), yearMode = false, drawn = null, flash = null;
+const stars = () => Object.entries(tree.sky || {}).filter(([, s]) => s && typeof s.t === "string" && /^\d{4}-(0[1-9]|1[0-2])-\d\d$/.test(s.d));
+const starsOf = m => stars().filter(([, s]) => s.d.startsWith(m)).sort((a, b) => a[1].d < b[1].d ? -1 : a[1].d > b[1].d ? 1 : (a[1].at || 0) - (b[1].at || 0));
+const pos = s => ({ x: 34 + Math.min(1, Math.max(0, +s.x || 0)) * (SW - 68), y: 34 + Math.min(1, Math.max(0, +s.y || 0)) * (SH - 68) });
+const shift = (m, k) => { const [y, n] = m.split("-").map(Number); return localDay(new Date(y, n - 1 + k, 1)).slice(0, 7) };
+const cname = m => { const n = tree.skyNames?.[m]; const [y, k] = m.split("-").map(Number); return typeof n === "string" && n ? n : "Сузір’я " + NAMES[(y * 12 + k) * 7 % NAMES.length] };
+function freeSpot(m){ // нова зірка шукає місце неподалік інших, але не впритул
+  const old = starsOf(m).map(([, s]) => pos(s)); let best, top = -Infinity;
+  for (let i = 0; i < 40; i++) { const c = old.length ? [Math.random(), Math.random()] : [.3 + Math.random() * .4, .3 + Math.random() * .4], p = pos({ x: c[0], y: c[1] });
+    const d = Math.min(...old.map(o => Math.hypot(o.x - p.x, o.y - p.y))), v = old.length ? -Math.abs(Math.min(d, 400) - Math.max(48, 135 - old.length * 7)) : 0;
+    if (v > top) { top = v; best = c } }
+  return best.map(v => +v.toFixed(4));
+}
+function links(ps){ // найкоротше дерево: лінії ніколи не перетинаються
+  const out = [], done = new Set(ps.length ? [0] : []);
+  while (done.size < ps.length) { let b; for (const i of done) ps.forEach((p, j) => { if (!done.has(j)) { const d = Math.hypot(p.x - ps[i].x, p.y - ps[i].y); if (!b || d < b.d) b = { i, j, d } } }); done.add(b.j); out.push([b.i, b.j]) }
+  return out;
+}
+let gid = 0;
+// Розмір різко росте з оцінкою: звичайні вечори – цятки, найкращі сяють
+const SIZES = [1.4, 1.5, 2.2, 3.1, 4.5, 6.4], starSize = m => { const i = Math.floor(m); return SIZES[i] + ((SIZES[i + 1] ?? SIZES[i]) - SIZES[i]) * (m - i) };
+const ray4 = (h, l, b) => `M0 ${-h}Q${b} ${-b} ${l} 0Q${b} ${b} 0 ${h}Q${-b} ${b} ${-l} 0Q${-b} ${-b} 0 ${-h}Z`;
+const spiky = (n, a, b) => "M" + Array.from({ length: n * 2 }, (_, i) => { const t = Math.PI * i / n - Math.PI / 2, d = i % 2 ? b : a; return `${(Math.cos(t) * d).toFixed(2)} ${(Math.sin(t) * d).toFixed(2)}` }).join("L") + "Z";
+// Форма випадкова, але обчислюється з коду спогаду, тому завжди однакова на обох телефонах
+function drawStar(box, id, m, q, c){
+  if (m >= 4) q *= .8; // місце для променів
+  const u = seeded(id + "ray"), kind = Math.floor(u() * 6), k = .68 + u() * .16, light = `color-mix(in srgb, ${c} 50%, #fff)`, g = mk("g", { transform: `rotate(${(u() * 24 - 12).toFixed(1)})` }, box);
+  const path = d => mk("path", { d, fill: light }, g), dot = (r, x = 0, y = 0, f = light) => mk("circle", { r, cx: x, cy: y, fill: f }, g);
+  if (m < 1.75 || kind === 0) dot(q * .5);
+  else if (kind === 1) path(spiky(6, q * .9, q * .3));
+  else if (kind === 2) path(spiky(8, q * .95, q * .36));
+  else if (kind === 3) { dot(q * .44); dot(q * .25, q * .95, -q * .65, "#fff") }
+  else if (kind === 4) { dot(q * .4); mk("circle", { r: q * .9, fill: "none", stroke: light, "stroke-width": q * .09, opacity: .65 }, g) }
+  else path(ray4(q, q * k, q * .1));
+  if (m >= 4) { // тонкі промені, як на знімках телескопа
+    const h = q * 2, l = h * k, w = q * .085;
+    mk("path", { d: `M0 ${-h}L${w} 0L0 ${h}L${-w} 0ZM${-l} 0L0 ${w}L${l} 0L0 ${-w}Z`, fill: light, opacity: .75 }, g); dot(q * .24, 0, 0, "#fff");
+  }
+}
+// Малює сузір’я в групі: ps – місця зірок, k – товщина ліній, z – розмір зірок
+function constel(svg, box, list, ps, k, z, before, tap){
+  const now = new Set(), grads = {}, defs = mk("defs", {}, svg);
+  const glow = c => grads[c] ||= (() => { const id = "g" + ++gid, g = mk("radialGradient", { id }, defs); for (const [o, a] of [[0, .38], [.35, .13], [1, 0]]) mk("stop", { offset: o, "stop-color": c, "stop-opacity": a }, g); return `url(#${id})` })();
+  for (const [i, j] of links(ps)) {
+    const id = [list[i][0], list[j][0]].sort().join("|"), l = mk("line", { x1: ps[i].x, y1: ps[i].y, x2: ps[j].x, y2: ps[j].y, stroke: "#a9b6f5", "stroke-opacity": .32, "stroke-width": k, pathLength: 1 }, box); now.add(id);
+    if (before && !before.lines.has(id) && !calm.matches) { l.setAttribute("stroke-dasharray", 1); l.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 900, delay: 700, fill: "backwards", easing: "ease-out" }) }
+  }
+  list.forEach(([id, s], i) => {
+    const c = LIGHT[person(s.by)?.color] || "#d5dbff", ms = Object.values(s.m || {}).map(mark).filter(Boolean), m = ms.length ? ms.reduce((a, b) => a + b) / ms.length : 3, q = starSize(m) * z, { x, y } = ps[i];
+    const g = mk("g", { transform: `translate(${x} ${y})` }, box), a = mk("g", {}, g);
+    mk("circle", { r: q * (m >= 4 ? 2 : 1.6), fill: glow(c) }, a);
+    drawStar(a, id, m, q, c);
+    if (!tap) return;
+    mk("circle", { r: 24, fill: "transparent", class: "hit" }, g); press(g, "star", s.t, () => openMem(id));
+    if (before && !before.ids.has(id) && !calm.matches) a.animate([{ transform: `translate(${SW / 2 - x}px,${SH - y + 60}px) scale(.4)`, opacity: 0 }, { opacity: 1, offset: .2 }, { transform: "translate(0,0) scale(2.2)", offset: .7 }, { transform: "none" }], { duration: 1100, easing: "cubic-bezier(.3,.7,.3,1)" });
+  });
+  return now;
+}
+function press(g, cls, label, fn){ g.setAttribute("class", cls); g.setAttribute("tabindex", 0); g.setAttribute("role", "button"); g.setAttribute("aria-label", label); g.onclick = fn; g.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn() } } }
+function drawStars(list, mini, before){
+  const svg = mk("svg", { viewBox: `0 0 ${SW} ${SH}` });
+  if (mini) svg.setAttribute("aria-hidden", "true"); else { svg.setAttribute("role", "group"); svg.setAttribute("aria-label", "Сузір’я місяця") }
+  svg.lines = constel(svg, svg, list, list.map(([, s]) => pos(s)), mini ? 3 : 1.1, mini ? 3 : 1.45, before, !mini); return svg;
+}
+// Рік – одне небо. Сузір’я місяців ідуть по ньому змійкою, а кожен спогад додає довкола зоряного пилу
+const SLOTS = [[70, 72], [185, 58], [294, 105], [200, 172], [80, 202], [62, 325], [175, 288], [294, 232], [298, 362], [190, 402], [76, 450], [205, 518]];
+function seeded(t){ let h = 2166136261; for (const c of t) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  return () => { h = h + 0x6D2B79F5 | 0; let x = Math.imul(h ^ h >>> 15, h | 1); x ^= x + Math.imul(x ^ x >>> 7, x | 61); return ((x ^ x >>> 14) >>> 0) / 2 ** 32 } }
+const slot = m => { const u = seeded("slot" + m), [x, y] = SLOTS[m.slice(5) - 1]; return { x: x + u() * 18 - 9, y: y + u() * 18 - 9 } };
+function drawYear(Y){
+  const svg = mk("svg", { viewBox: "0 0 360 590", role: "group", "aria-label": `Небо ${Y} року` }), dust = mk("g", {}, svg), path = mk("g", {}, svg); let last;
+  for (let i = 1; i < 13; i++) {
+    const m = `${Y}-${String(i).padStart(2, "0")}`, list = starsOf(m); if (!list.length) continue;
+    const c = slot(m), raw = list.map(([, s]) => pos(s)), xs = raw.map(p => p.x), ys = raw.map(p => p.y), mx = (Math.min(...xs) + Math.max(...xs)) / 2, my = (Math.min(...ys) + Math.max(...ys)) / 2;
+    const size = 24 + Math.min(list.length, 8) * 2.2, k = Math.min(.5, size / Math.max(1, ...raw.map(p => Math.hypot(p.x - mx, p.y - my)))), ps = raw.map(p => ({ x: c.x + (p.x - mx) * k, y: c.y + (p.y - my) * k }));
+    for (const [id] of list) { const u = seeded(id); for (let n = 0; n < 16; n++) { const far = n % 2, t = u(), a = u() * 6.283, d = 20 + u() * 65;
+      const x = far ? t * 360 : c.x + Math.cos(a) * d, y = far ? 540 - t * 470 + (u() + u() + u() - 1.5) * 95 : c.y + Math.sin(a) * d;
+      mk("circle", { cx: x.toFixed(1), cy: y.toFixed(1), r: (.35 + u() * .75).toFixed(2), fill: n % 5 ? "#cfd7ff" : LIGHT[person(tree.sky[id].by)?.color] || "#cfd7ff", opacity: (.25 + u() * .45).toFixed(2) }, dust) } }
+    if (last) mk("path", { d: `M${last.x} ${last.y}Q${(last.x + c.x) / 2 + 14} ${(last.y + c.y) / 2 - 14} ${c.x} ${c.y}`, fill: "none", stroke: "#a9b6f5", "stroke-opacity": .16, "stroke-width": 1, "stroke-dasharray": "1 6", "stroke-linecap": "round" }, path);
+    last = c;
+    const g = mk("g", {}, svg); mk("circle", { cx: c.x, cy: c.y, r: 50, fill: "transparent", class: "hit" }, g);
+    constel(svg, g, list, ps, .7, .74);
+    mk("text", { x: c.x, y: Math.max(...ps.map(p => p.y)) + 24, "text-anchor": "middle", fill: "#a5add9" }, g).textContent = MONTHS[i - 1];
+    press(g, "cons", `${MONTHS[i - 1]}, ${list.length} ${plural(list.length, "зірка", "зірки", "зірок")}`, () => zoomTo(m));
+  }
+  return svg;
+}
+const origin = m => { const c = slot(m); return `${c.x / 3.6}% ${c.y / 5.9}%` };
+function zoomTo(m){ // наближення від неба року до одного сузір’я
+  const svg = $("skyView").querySelector("svg"), open = () => { month = m; yearMode = false; render();
+    if (!calm.matches) $("skyView").querySelector("svg").animate([{ transform: "scale(.55)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 380, easing: "cubic-bezier(.2,.8,.2,1)" }) };
+  if (calm.matches) return open();
+  svg.style.transformOrigin = origin(m); svg.animate([{ transform: "none", opacity: 1 }, { transform: "scale(2.6)", opacity: 0 }], { duration: 340, easing: "ease-in" }).onfinish = open;
+}
+function showSky(on){
+  const sh = $("shell"), was = sh.classList.contains("sky"); if (was === on && $("dust").firstChild) return;
+  sh.classList.toggle("sky", on); if (on) sh.dataset.theme = "night"; else delete sh.dataset.theme;
+  $("dust").toggleAttribute("hidden", !on); $("listView").hidden = on; $("skyView").hidden = !on; $("add").hidden = on;
+  if (!$("dust").firstChild) { for (let i = 0; i < 110; i++) mk("circle", { cx: (Math.random() * 400).toFixed(1), cy: (Math.random() * 800).toFixed(1), r: (.4 + Math.random()).toFixed(2), fill: "#cfd7ff", opacity: (.2 + Math.random() * .5).toFixed(2), ...(i < 16 && { class: "tw", style: `animation-delay:-${(Math.random() * 7).toFixed(1)}s` }) }, $("dust"));
+    mk("path", { d: "M330 90l46-29", stroke: "#fff", "stroke-width": 1.4, "stroke-linecap": "round", class: "shoot" }, $("dust")) }
+  if (!on) drawn = null; applyLook();
+}
+function goSky(m, id){
+  if (m) month = m; yearMode = false; flash = id || null;
+  if (listId !== "sky") { history.pushState({ list: "sky" }, ""); listId = "sky" }
+  render(); document.querySelector("main").scrollTop = 0;
+}
+function renderSky(){
+  $("title").textContent = "Наше небо"; $("back").hidden = $("mode").hidden = false; for (const x of ["rename", "share", "me"]) $(x).hidden = true;
+  $("mode").textContent = yearMode ? "Місяць" : "Рік"; status();
+  const today = localDay().slice(0, 7), first = stars().map(([, s]) => s.d.slice(0, 7)).sort()[0] || today, last = month > today ? month : today, box = $("skyView");
+  const list = starsOf(month), sig = JSON.stringify([yearMode, month, first, last, tree.sky, tree.skyNames, tree.people]); if (drawn?.sig === sig) return;
+  const nav = (label, prev, next) => { const n = el("div", "nav"), a = el("button", "icon", "←"), b = el("button", "icon", "→"); a.disabled = !prev; b.disabled = !next; a.onclick = prev; b.onclick = next;
+    a.setAttribute("aria-label", "Раніше"); b.setAttribute("aria-label", "Пізніше"); n.append(a, el("span", "", label), b); return n };
+  const [Y, M] = month.split("-"), jump = k => () => { month = shift(month, k); render() };
+  if (yearMode) {
+    const all = stars().filter(([, s]) => s.d.startsWith(Y)).length, svg = drawYear(Y), note = el("p", "", all ? `${all} ${plural(all, "зірка", "зірки", "зірок")}. Торкнись сузір’я, щоб наблизити` : "Небо цього року ще чекає на перше сузір’я"); note.id = "cnote";
+    box.replaceChildren(nav(Y, Y > first.slice(0, 4) && jump(-12), Y < last.slice(0, 4) && jump(12)), svg, note); drawn = { sig };
+  } else {
+    const before = drawn?.month === month ? drawn : flash ? { ids: new Set(list.map(([id]) => id).filter(i => i !== flash)), lines: new Set(links(list.filter(([id]) => id !== flash).map(([, s]) => pos(s))).map(([i, j]) => { const o = list.filter(([id]) => id !== flash); return [o[i][0], o[j][0]].sort().join("|") })) } : null;
+    const svg = drawStars(list, false, before), name = el("button", "", cname(month)), note = el("p"); name.id = "cname"; note.id = "cnote";
+    name.onclick = () => { const m = month; naming(m) }; name.setAttribute("aria-label", `${cname(month)}. Змінити назву`); name.hidden = !list.length;
+    note.textContent = list.length ? `${list.length} ${plural(list.length, "зірка", "зірки", "зірок")}. Торкнись зірки, щоб згадати` : "Тут ще темно. Зробіть щось разом, і засвітиться перша зірка";
+    box.replaceChildren(nav(`${MONTHS[M - 1]} ${Y}`, month > first && jump(-1), month < last && jump(1)), svg, name, note);
+    drawn = { sig, month, ids: new Set(list.map(([id]) => id)), lines: svg.lines };
+  }
+  flash = null;
+}
+function naming(m){ $("dlgDel").hidden = true; $("dlg").addEventListener("close", () => $("dlgDel").hidden = false, { once: true }); edit("Назва сузір’я", cname(m), v => write("skyNames/" + m, v)) }
+function drawCard(){
+  const m = localDay().slice(0, 7), l = starsOf(m), all = stars().length, sig = JSON.stringify([l, tree.people, all]); if ($("skyCard").sig === sig) return; $("skyCard").sig = sig;
+  const t = el("span"); t.append(el("b", "", "Наше небо"), el("span", "", l.length ? `${MONTHS[m.slice(5) - 1]}: ${l.length} ${plural(l.length, "зірка", "зірки", "зірок")}` : all ? "Цього місяця ще жодної зірки" : "Перша зірка чекає на вас"));
+  const demo = [[.2, .3], [.45, .55], [.7, .35], [.85, .7]].map(([x, y], i) => ["d" + i, { t: "", x, y }]), g = drawStars(l.length ? l : demo, true); if (!l.length) g.style.opacity = .35;
+  $("skyCard").replaceChildren(g, t);
+}
+$("skyCard").onclick = () => goSky(localDay().slice(0, 7));
+$("mode").onclick = () => {
+  if (!yearMode || !starsOf(month).length) { yearMode = !yearMode; render() } else return zoomTo(month);
+  const svg = $("skyView").querySelector("svg"); if (!yearMode || calm.matches) return;
+  svg.style.transformOrigin = origin(month); svg.animate([{ transform: "scale(2.4)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 480, easing: "cubic-bezier(.2,.8,.2,1)" });
+};
+let sx, sy; $("skyView").addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY }, { passive: true });
+$("skyView").addEventListener("touchend", e => { const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) $("skyView").querySelectorAll(".nav button")[dx > 0 ? 0 : 1].click() });
+let knownSky = null;
+function checkSky(){ // хтось інший запалив зірку
+  const ids = new Set(stars().map(([id]) => id));
+  if (knownSky) for (const [id, s] of stars()) if (!knownSky.has(id) && s.doneBy !== me && Math.abs(Date.now() - s.at) < 60000 && !(listId === "sky" && month === s.d.slice(0, 7)))
+    setTimeout(() => toast(`Нова зірка: ${s.t}`, () => goSky(s.d.slice(0, 7), id), "Дивитись"), 900);
+  knownSky = ids;
+}
 
 // ---------- реакції ----------
 function openReact(base, cur){
@@ -370,7 +641,7 @@ let draft, asked = false;
 function applyLook(d = $("prof").open ? draft : person(me)){
   const r = document.documentElement.dataset;
   r.theme = THEMES[d?.theme] ? d.theme : "auto"; r.pattern = PATTERNS[d?.pattern] ? d.pattern : "none";
-  document.querySelector("meta[name=theme-color]").content = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
+  document.querySelector("meta[name=theme-color]").content = getComputedStyle($("shell")).getPropertyValue("--bg").trim();
 }
 calm.addEventListener("change", render);
 matchMedia("(prefers-color-scheme:dark)").addEventListener("change", () => applyLook());
@@ -426,7 +697,6 @@ function checkSpins(){
 function showWheel(L, s){
   const its = String(s.ids).split(",").map(id => tree.lists[L]?.items?.[id]).filter(i => i && typeof i.t === "string"), n = its.length, win = its[s.win];
   if (n < 2 || !win || n !== String(s.ids).split(",").length) return;
-  const NS = "http://www.w3.org/2000/svg", mk = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p.append(e); return e };
   const svg = document.createElementNS(NS, "svg"); svg.setAttribute("viewBox", "-102 -102 204 204"); svg.setAttribute("aria-hidden", "true");
   const g = mk("g", {}, svg), step = 360 / n, pt = d => { const r = (d - 90) * Math.PI / 180; return `${(100 * Math.cos(r)).toFixed(2)} ${(100 * Math.sin(r)).toFixed(2)}` };
   its.forEach((it, i) => {
@@ -482,6 +752,7 @@ $("share").onclick = async () => {
 };
 
 // ---------- запуск ----------
+$("ver").textContent = "Версія " + VERSION;
 function start(k){
   key = k; store.set("lastKey", k); history.replaceState(null, "", "#k=" + k);
   tree = store.get("tree:" + k, {}); outbox = store.get("outbox:" + k, []); me = store.get("me:" + k, null);
