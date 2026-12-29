@@ -22,8 +22,32 @@ const DB_URL = "https://tandem-9b6b6-default-rtdb.europe-west1.firebasedatabase.
 [data-theme=lilac]{--bg:#e8e3fa;--card:#fcfbff;--ink:#271f45;--mute:#615883;--line:#d2c9ed;--acc:#6640c4;--on:#fff;--bad:#a8321f;color-scheme:light}
 [data-theme=ink]{--bg:#f6f6f4;--card:#fff;--ink:#111;--mute:#555;--line:#a9a9a5;--acc:#111;--on:#fff;--bad:#a8321f;color-scheme:light}
 [data-theme=forest]{--bg:#12241c;--card:#1c3328;--ink:#e6f2e6;--mute:#a2bba8;--line:#31503f;--acc:#f0b94a;--on:#2a1d00;--bad:#ff9d8a;color-scheme:dark}
-[data-theme=night]{--bg:#0e1430;--card:#1a2148;--ink:#e9ebff;--mute:#a5add9;--line:#303a70;--acc:#8fa8ff;--on:#0b1030;--bad:#ff9d9d;color-scheme:dark}
+/* небесні теми: --sky малює тло, --tile – напівпрозорі картки, --bar – нижню панель */
+[data-theme=night]{--bg:#0e1430;--sky:linear-gradient(#0e1430,#141a44 60%,#1d1f55);--bar:#1c1f53;--card:#1a2148;--tile:rgb(30 38 84/.74);--ink:#e9ebff;--mute:#a9b1dc;--line:#343e78;--acc:#8fa8ff;--on:#0b1030;--bad:#ff9d9d;color-scheme:dark}
+[data-theme=aurora]{--bg:#06171f;--sky:linear-gradient(#06171f,#0a2a33 60%,#0e3a3c);--bar:#0e383b;--card:#0f2e37;--tile:rgb(13 44 52/.76);--ink:#e2fbf3;--mute:#9fcac2;--line:#235a5f;--acc:#6df0b8;--on:#05241a;--bad:#ff9d8a;color-scheme:dark}
+[data-theme=nebula]{--bg:#170d2b;--sky:linear-gradient(#170d2b,#2a1248 55%,#3a1650);--bar:#39164f;--card:#2a1747;--tile:rgb(44 23 74/.74);--ink:#f8eaff;--mute:#c8acdc;--line:#543279;--acc:#f29be0;--on:#3a0c33;--bad:#ffa08f;color-scheme:dark}
+[data-theme=dusk]{--bg:#1b1a45;--sky:linear-gradient(#1b1a45,#432a62 45%,#733c61 80%,#864560);--bar:#5a3358;--card:#35264f;--tile:rgb(36 25 60/.7);--ink:#fff0ea;--mute:#e3c5d0;--line:#6b4a78;--acc:#ffb37a;--on:#3a1a08;--bad:#ffaa9c;color-scheme:dark}
+[data-theme=morning]{--bg:#d6e4fb;--sky:linear-gradient(#d6e4fb,#e6e6fb 50%,#fde9df);--bar:#fbeae4;--card:#fff;--tile:rgb(255 255 255/.74);--ink:#1f2a4d;--mute:#515c85;--line:#bfcbe8;--acc:#3f5bd0;--on:#fff;--bad:#a8321f;color-scheme:light}
 [data-theme=cherry]{--bg:#2a0f1c;--card:#3c1829;--ink:#ffe9f0;--mute:#d3a5b8;--line:#5d2c42;--acc:#ff8fb1;--on:#3a0a1c;--bad:#ffb199;color-scheme:dark}
+#scene{position:fixed;inset:0;z-index:-1;background:var(--sky);overflow:hidden;display:none}
+[data-sky] #scene{display:block}
+#dust{position:absolute;inset:0;width:100%;height:100%}
+#scene i{position:absolute;display:none;width:150%;left:-25%;will-change:transform;animation:drift 24s ease-in-out infinite alternate}
+#scene i+i{animation-duration:33s;animation-direction:alternate-reverse}
+@keyframes drift{from{transform:translate(-7%,-2%) rotate(-4deg)}to{transform:translate(7%,3%) rotate(4deg) scaleY(1.15)}}
+[data-theme=aurora] #scene i,[data-theme=nebula] #scene i,[data-theme=dusk] #scene i,[data-theme=morning] #scene i{display:block}
+[data-theme=aurora] #scene i{top:14%;height:34%;background:radial-gradient(50% 32% at 42% 50%,#3df0a559,#23b08f2b 55%,#0000)}
+[data-theme=aurora] #scene i+i{top:30%;height:36%;background:radial-gradient(48% 28% at 60% 50%,#7b6dff4d,#3a7bd02b 55%,#0000)}
+[data-theme=nebula] #scene i{top:10%;height:55%;background:radial-gradient(38% 42% at 32% 45%,#e0509a42,#8a2fa02b 55%,#0000)}
+[data-theme=nebula] #scene i+i{top:42%;height:55%;background:radial-gradient(40% 44% at 66% 50%,#4a6dff40,#5a35c026 55%,#0000)}
+[data-theme=dusk] #scene i{top:52%;height:30%;background:radial-gradient(50% 22% at 40% 50%,#ff9e7a33,#0000)}
+[data-theme=dusk] #scene i+i{top:68%;height:30%;background:radial-gradient(52% 20% at 62% 50%,#ffc08a2e,#0000)}
+[data-theme=morning] #scene i{top:16%;height:34%;background:radial-gradient(44% 24% at 36% 50%,#ffffffd9,#0000)}
+[data-theme=morning] #scene i+i{top:48%;height:36%;background:radial-gradient(48% 24% at 64% 50%,#ffffffc4,#0000)}
+[data-theme=morning] #dust{opacity:.9;filter:brightness(2)}
+[data-theme=dusk] #dust{-webkit-mask:linear-gradient(#000 30%,#0003);mask:linear-gradient(#000 30%,#0003)}
+[data-sky] header{background:linear-gradient(var(--bg) 78%,#0000)}
+[data-sky] li.t{filter:none}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;background:var(--bg)}
@@ -46,13 +70,13 @@ h1{font-size:26px;line-height:1.2;margin:0;flex:1;overflow-wrap:anywhere;min-wid
 #status{color:var(--mute);font-size:14px;margin:0}
 #status.bad{color:var(--bad)}
 ul{list-style:none;margin:0;padding:0}
-li{scroll-margin:70px 0 8px;display:flex;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;--by:var(--mute);--did:var(--acc)}
+li{scroll-margin:70px 0 8px;display:flex;align-items:center;background:var(--tile,var(--card));border:1px solid var(--line);border-radius:12px;margin-bottom:8px;--by:var(--mute);--did:var(--acc)}
 .open{flex:1;display:flex;align-items:center;gap:12px;text-align:left;padding:14px 16px;min-width:0}
 .open b{flex:1;font-weight:600;overflow-wrap:anywhere;min-width:0}
 .open span{color:var(--mute)}
 li.t{background:none;border:0;border-radius:0;align-items:stretch;filter:drop-shadow(0 1px 1px #0002);margin-bottom:10px}
 /* квиток: тіло й корінець із вирізами на лінії відриву */
-.body{flex:1;min-width:0;display:flex;align-items:center;background:var(--card);border-radius:14px 0 0 14px;--n:radial-gradient(circle 9px at 100% 0,#0000 96%,#000);-webkit-mask:var(--n),radial-gradient(circle 9px at 100% 100%,#0000 96%,#000);-webkit-mask-composite:source-in;mask:var(--n),radial-gradient(circle 9px at 100% 100%,#0000 96%,#000);mask-composite:intersect}
+.body{flex:1;min-width:0;display:flex;align-items:center;background:var(--tile,var(--card));border-radius:14px 0 0 14px;--n:radial-gradient(circle 9px at 100% 0,#0000 96%,#000);-webkit-mask:var(--n),radial-gradient(circle 9px at 100% 100%,#0000 96%,#000);-webkit-mask-composite:source-in;mask:var(--n),radial-gradient(circle 9px at 100% 100%,#0000 96%,#000);mask-composite:intersect}
 .stub{flex:none;width:86px;min-height:76px;background:var(--by);color:#fff;font-size:14px;font-weight:700;border-radius:0 14px 14px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transform-origin:0 100%;--n:radial-gradient(circle 9px at 0 0,#0000 96%,#000);-webkit-mask:var(--n),radial-gradient(circle 9px at 0 100%,#0000 96%,#000);-webkit-mask-composite:source-in;mask:var(--n),radial-gradient(circle 9px at 0 100%,#0000 96%,#000);mask-composite:intersect;position:relative}
 .stub::before{content:"";position:absolute;left:0;top:14px;bottom:14px;border-left:2px dashed #ffffffb0}
 .stub svg{width:22px;fill:currentColor}
@@ -73,7 +97,7 @@ li.t{background:none;border:0;border-radius:0;align-items:stretch;filter:drop-sh
 .smile{flex:none;color:var(--mute);display:grid;place-items:center;width:48px;height:48px}
 .sub{display:flex;align-items:center;justify-content:space-between;color:var(--mute);margin:14px 0 4px}
 .empty{color:var(--mute);padding:28px 4px}
-#add{flex:none;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+#add{flex:none;background:var(--bar,var(--bg));border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
 #add div{max-width:568px;margin:auto;display:flex;gap:8px}
 input{width:100%;min-width:0;height:48px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 14px}
 .main{background:var(--acc);color:var(--on);border-radius:12px;padding:0 18px;font-weight:600;height:48px;flex:none}
@@ -91,10 +115,11 @@ dialog p{margin:10px 0 0;color:var(--mute);font-size:15px}
 #colors button{border-radius:50%;background:var(--c);border:0;width:44px}
 #colors [aria-pressed=true]{box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--c)}
 #colors button:disabled{opacity:.25;cursor:default}
-#themes{display:grid;grid-template-columns:1fr 1fr}
-#themes button{background:var(--bg);color:var(--ink);display:flex;align-items:center;gap:10px;min-height:52px;text-align:left}
-#themes button::before{content:"";width:20px;height:20px;border-radius:7px;background:var(--acc);flex:none}
-#themes [aria-pressed=true]{border-color:var(--acc)}
+.themes{display:grid;grid-template-columns:1fr 1fr}
+.themes button{background:var(--bg);color:var(--ink);display:flex;align-items:center;gap:10px;min-height:52px;text-align:left}
+#skies button{background:var(--sky)}
+.themes button::before{content:"";width:20px;height:20px;border-radius:7px;background:var(--acc);flex:none}
+.themes [aria-pressed=true]{border-color:var(--acc)}
 #emo{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 #emo button{font-size:30px;height:64px;border-radius:12px;border:2px solid var(--line)}
 #emo [aria-pressed=true]{border-color:var(--acc);background:var(--bg)}
@@ -113,17 +138,14 @@ textarea{font:inherit;color:inherit;width:100%;min-height:84px;resize:none;borde
 .who{display:flex;gap:10px;margin-top:14px}
 .who div{min-width:0;overflow-wrap:anywhere}
 .who .m{color:#b97f08;letter-spacing:2px}
-[data-theme=forest] .who .m,[data-theme=night] .who .m,[data-theme=cherry] .who .m{color:#f3bd4e}
-@media(prefers-color-scheme:dark){[data-theme=auto] .who .m{color:#f3bd4e}}
+[data-dark] .who .m{color:#f3bd4e}
 .more{display:flex;justify-content:space-between;margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
 .more .danger{margin:0}
 /* небо */
 #shell{color:var(--ink)}
-#shell.sky{background:var(--bg)}
 #shell.sky header{background:none}
 #shell.sky main{position:relative;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
 #shell.sky #app{height:100%;display:flex;flex-direction:column}
-#dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #skyView{flex:1;min-height:0;display:flex;flex-direction:column;touch-action:pan-y}
 #skyView>svg{flex:1;min-height:0;width:100%;overflow:visible;font:12px system-ui,sans-serif}
 #shell.sky main{overflow-x:hidden}
@@ -139,10 +161,10 @@ textarea{font:inherit;color:inherit;width:100%;min-height:84px;resize:none;borde
 @keyframes shoot{0%,91%{opacity:0;transform:translate(0,0)}92%{opacity:1}96%,100%{opacity:0;transform:translate(-190px,120px)}}
 .cons{cursor:pointer;outline:none}
 .cons:focus-visible .hit{stroke:#fff;stroke-width:1.5}
-#skyCard{width:100%;display:flex;align-items:center;gap:14px;text-align:left;background:#0e1430;color:#e9ebff;border-radius:16px;padding:10px 16px 10px 10px;margin-bottom:14px;border:1px solid #303a70}
+#skyCard{width:100%;display:flex;align-items:center;gap:14px;text-align:left;background:var(--tile,var(--card));border-radius:16px;padding:10px 16px 10px 10px;margin-bottom:14px;border:1px solid var(--line)}
 #skyCard svg{width:112px;height:92px;flex:none}
 #skyCard b{display:block;font-size:19px}
-#skyCard span span{color:#a5add9;font-size:15px}
+#skyCard span span{color:var(--mute);font-size:15px}
 #toast{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);border-radius:12px;padding:4px 8px 4px 16px;display:flex;align-items:center;gap:6px;width:max-content;max-width:calc(100vw - 32px);min-height:48px}
 #toast button{font-weight:700;padding:0 10px}
 .main:disabled{opacity:.45;cursor:default}
@@ -152,8 +174,8 @@ textarea{font:inherit;color:inherit;width:100%;min-height:84px;resize:none;borde
 </style>
 </head>
 <body>
+<div id="scene" aria-hidden="true"><i></i><i></i><svg id="dust" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice"></svg></div>
 <div id="shell">
-<svg id="dust" hidden aria-hidden="true" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice"></svg>
 <main>
   <section id="welcome" hidden>
     <h1>Спільні списки</h1>
@@ -205,7 +227,9 @@ textarea{font:inherit;color:inherit;width:100%;min-height:84px;resize:none;borde
   <div id="known"><h3>Уже користуєшся з іншого пристрою? Обери себе</h3><div class="opts" id="people"></div></div>
   <h3><label for="pname">Твоє ім’я</label></h3><input id="pname" maxlength="30" autocomplete="off" required>
   <h3>Твій колір: ним позначено все, що додаєш ти</h3><div class="opts" id="colors"></div>
-  <h3>Тема (бачиш лише ти)</h3><div class="opts" id="themes"></div>
+  <h3>Небесні теми</h3><div class="opts themes" id="skies"></div>
+  <h3>Прості теми</h3><div class="opts themes" id="themes"></div>
+  <p>Тему й тло бачиш лише ти</p>
   <h3>Тло</h3><div class="opts" id="patterns"></div>
   <div class="row"><button type="button" class="link" id="profNo">Скасувати</button><button class="main">Готово</button></div>
   <p id="ver"></p></form></dialog>
@@ -215,7 +239,7 @@ textarea{font:inherit;color:inherit;width:100%;min-height:84px;resize:none;borde
 
 <script>
 "use strict";
-const VERSION = "1.1.2"; // велике оновлення . нова функція . виправлення
+const VERSION = "1.2.0"; // велике оновлення . нова функція . виправлення
 const $ = id => document.getElementById(id);
 const store = {
   get(k, d){ try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } },
@@ -228,7 +252,10 @@ const BASE = DB_URL.trim().replace(/\/+$/, "");
 const calm = matchMedia("(prefers-reduced-motion:reduce)");
 
 const COLORS = { "#c2410c": "помаранчевий", "#be185d": "рожевий", "#7c3aed": "фіолетовий", "#1d4ed8": "синій", "#0f766e": "бірюзовий", "#4d7c0f": "зелений", "#a16207": "золотий", "#b91c1c": "червоний" };
-const THEMES = { auto: "Як у телефоні", dawn: "Світанок", lilac: "Лаванда", ink: "Чорнило", forest: "Ліс", night: "Опівніч", cherry: "Вишня" };
+const THEMES = { auto: "Як у телефоні", dawn: "Світанок", lilac: "Лаванда", ink: "Чорнило", forest: "Ліс", cherry: "Вишня" };
+const SKIES = { night: "Зоряна ніч", aurora: "Північне сяйво", nebula: "Туманність", dusk: "Сутінки", morning: "Ранок" };
+// Небо завжди вечірнє, тому для решти тем береться найближче за настроєм
+const SKY_FOR = { morning: "dusk", dawn: "dusk", lilac: "nebula", cherry: "nebula", forest: "aurora", auto: "night", ink: "night" };
 const PATTERNS = { none: "Чисте", dots: "Крапки", grid: "Клітинка", rays: "Смуги" };
 const EMOJI = ["❤️", "🔥", "😂", "😍", "🎉", "🤔", "👀", "👎"];
 
@@ -492,7 +519,7 @@ function links(ps){ // найкоротше дерево: лінії нікол�
   while (done.size < ps.length) { let b; for (const i of done) ps.forEach((p, j) => { if (!done.has(j)) { const d = Math.hypot(p.x - ps[i].x, p.y - ps[i].y); if (!b || d < b.d) b = { i, j, d } } }); done.add(b.j); out.push([b.i, b.j]) }
   return out;
 }
-let gid = 0;
+let gid = 0, paper = false; // paper – світле тло: зірки кольорами авторів, без білого
 // Розмір різко росте з оцінкою: звичайні вечори – цятки, найкращі сяють
 const SIZES = [1.4, 1.5, 2.2, 3.1, 4.5, 6.4], starSize = m => { const i = Math.floor(m); return SIZES[i] + ((SIZES[i + 1] ?? SIZES[i]) - SIZES[i]) * (m - i) };
 const ray4 = (h, l, b) => `M0 ${-h}Q${b} ${-b} ${l} 0Q${b} ${b} 0 ${h}Q${-b} ${b} ${-l} 0Q${-b} ${-b} 0 ${-h}Z`;
@@ -500,17 +527,17 @@ const spiky = (n, a, b) => "M" + Array.from({ length: n * 2 }, (_, i) => { const
 // Форма випадкова, але обчислюється з коду спогаду, тому завжди однакова на обох телефонах
 function drawStar(box, id, m, q, c){
   if (m >= 4) q *= .8; // місце для променів
-  const u = seeded(id + "ray"), kind = Math.floor(u() * 6), k = .68 + u() * .16, light = `color-mix(in srgb, ${c} 50%, #fff)`, g = mk("g", { transform: `rotate(${(u() * 24 - 12).toFixed(1)})` }, box);
+  const u = seeded(id + "ray"), kind = Math.floor(u() * 6), k = .68 + u() * .16, light = paper ? c : `color-mix(in srgb, ${c} 50%, #fff)`, white = paper ? c : "#fff", g = mk("g", { transform: `rotate(${(u() * 24 - 12).toFixed(1)})` }, box);
   const path = d => mk("path", { d, fill: light }, g), dot = (r, x = 0, y = 0, f = light) => mk("circle", { r, cx: x, cy: y, fill: f }, g);
   if (m < 1.75 || kind === 0) dot(q * .5);
   else if (kind === 1) path(spiky(6, q * .9, q * .3));
   else if (kind === 2) path(spiky(8, q * .95, q * .36));
-  else if (kind === 3) { dot(q * .44); dot(q * .25, q * .95, -q * .65, "#fff") }
+  else if (kind === 3) { dot(q * .44); dot(q * .25, q * .95, -q * .65, white) }
   else if (kind === 4) { dot(q * .4); mk("circle", { r: q * .9, fill: "none", stroke: light, "stroke-width": q * .09, opacity: .65 }, g) }
   else path(ray4(q, q * k, q * .1));
   if (m >= 4) { // тонкі промені, як на знімках телескопа
     const h = q * 2, l = h * k, w = q * .085;
-    mk("path", { d: `M0 ${-h}L${w} 0L0 ${h}L${-w} 0ZM${-l} 0L0 ${w}L${l} 0L0 ${-w}Z`, fill: light, opacity: .75 }, g); dot(q * .24, 0, 0, "#fff");
+    mk("path", { d: `M0 ${-h}L${w} 0L0 ${h}L${-w} 0ZM${-l} 0L0 ${w}L${l} 0L0 ${-w}Z`, fill: light, opacity: .75 }, g); dot(q * .24, 0, 0, white);
   }
 }
 // Малює сузір’я в групі: ps – місця зірок, k – товщина ліній, z – розмір зірок
@@ -518,11 +545,11 @@ function constel(svg, box, list, ps, k, z, before, tap){
   const now = new Set(), grads = {}, defs = mk("defs", {}, svg);
   const glow = c => grads[c] ||= (() => { const id = "g" + ++gid, g = mk("radialGradient", { id }, defs); for (const [o, a] of [[0, .38], [.35, .13], [1, 0]]) mk("stop", { offset: o, "stop-color": c, "stop-opacity": a }, g); return `url(#${id})` })();
   for (const [i, j] of links(ps)) {
-    const id = [list[i][0], list[j][0]].sort().join("|"), l = mk("line", { x1: ps[i].x, y1: ps[i].y, x2: ps[j].x, y2: ps[j].y, stroke: "#a9b6f5", "stroke-opacity": .32, "stroke-width": k, pathLength: 1 }, box); now.add(id);
+    const id = [list[i][0], list[j][0]].sort().join("|"), l = mk("line", { x1: ps[i].x, y1: ps[i].y, x2: ps[j].x, y2: ps[j].y, stroke: paper ? "currentColor" : "#a9b6f5", "stroke-opacity": .32, "stroke-width": k, pathLength: 1 }, box); now.add(id);
     if (before && !before.lines.has(id) && !calm.matches) { l.setAttribute("stroke-dasharray", 1); l.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 900, delay: 700, fill: "backwards", easing: "ease-out" }) }
   }
   list.forEach(([id, s], i) => {
-    const c = LIGHT[person(s.by)?.color] || "#d5dbff", ms = Object.values(s.m || {}).map(mark).filter(Boolean), m = ms.length ? ms.reduce((a, b) => a + b) / ms.length : 3, q = starSize(m) * z, { x, y } = ps[i];
+    const c = paper ? person(s.by)?.color || "#515c85" : LIGHT[person(s.by)?.color] || "#d5dbff", ms = Object.values(s.m || {}).map(mark).filter(Boolean), m = ms.length ? ms.reduce((a, b) => a + b) / ms.length : 3, q = starSize(m) * z, { x, y } = ps[i];
     const g = mk("g", { transform: `translate(${x} ${y})` }, box), a = mk("g", {}, g);
     mk("circle", { r: q * (m >= 4 ? 2 : 1.6), fill: glow(c) }, a);
     drawStar(a, id, m, q, c);
@@ -536,7 +563,7 @@ function press(g, cls, label, fn){ g.setAttribute("class", cls); g.setAttribute(
 function drawStars(list, mini, before){
   const svg = mk("svg", { viewBox: `0 0 ${SW} ${SH}` });
   if (mini) svg.setAttribute("aria-hidden", "true"); else { svg.setAttribute("role", "group"); svg.setAttribute("aria-label", "Сузір’я місяця") }
-  svg.lines = constel(svg, svg, list, list.map(([, s]) => pos(s)), mini ? 3 : 1.1, mini ? 3 : 1.45, before, !mini); return svg;
+  svg.lines = constel(svg, svg, list, list.map(([, s]) => pos(s)), mini ? 3.6 : 1.1, mini ? 5 : 1.45, before, !mini); return svg;
 }
 // Рік – одне небо. Сузір’я місяців ідуть по ньому змійкою, а кожен спогад додає довкола зоряного пилу
 const SLOTS = [[70, 72], [185, 58], [294, 105], [200, 172], [80, 202], [62, 325], [175, 288], [294, 232], [298, 362], [190, 402], [76, 450], [205, 518]];
@@ -568,12 +595,12 @@ function zoomTo(m){ // наближення від неба року до одн
   if (calm.matches) return open();
   svg.style.transformOrigin = origin(m); svg.animate([{ transform: "none", opacity: 1 }, { transform: "scale(2.6)", opacity: 0 }], { duration: 340, easing: "ease-in" }).onfinish = open;
 }
+// зорі на тлі
+for (let i = 0; i < 110; i++) mk("circle", { cx: (Math.random() * 400).toFixed(1), cy: (Math.random() * 800).toFixed(1), r: (.4 + Math.random()).toFixed(2), fill: "#cfd7ff", opacity: (.2 + Math.random() * .5).toFixed(2), ...(i < 16 && { class: "tw", style: `animation-delay:-${(Math.random() * 7).toFixed(1)}s` }) }, $("dust"));
+    mk("path", { d: "M330 90l46-29", stroke: "#fff", "stroke-width": 1.4, "stroke-linecap": "round", class: "shoot" }, $("dust"))
 function showSky(on){
-  const sh = $("shell"), was = sh.classList.contains("sky"); if (was === on && $("dust").firstChild) return;
-  sh.classList.toggle("sky", on); if (on) sh.dataset.theme = "night"; else delete sh.dataset.theme;
-  $("dust").toggleAttribute("hidden", !on); $("listView").hidden = on; $("skyView").hidden = !on; $("add").hidden = on;
-  if (!$("dust").firstChild) { for (let i = 0; i < 110; i++) mk("circle", { cx: (Math.random() * 400).toFixed(1), cy: (Math.random() * 800).toFixed(1), r: (.4 + Math.random()).toFixed(2), fill: "#cfd7ff", opacity: (.2 + Math.random() * .5).toFixed(2), ...(i < 16 && { class: "tw", style: `animation-delay:-${(Math.random() * 7).toFixed(1)}s` }) }, $("dust"));
-    mk("path", { d: "M330 90l46-29", stroke: "#fff", "stroke-width": 1.4, "stroke-linecap": "round", class: "shoot" }, $("dust")) }
+  const sh = $("shell"), was = sh.classList.contains("sky"); if (was === on) return;
+  sh.classList.toggle("sky", on); $("listView").hidden = on; $("skyView").hidden = !on; $("add").hidden = on;
   if (!on) drawn = null; applyLook();
 }
 function goSky(m, id){
@@ -604,9 +631,9 @@ function renderSky(){
 }
 function naming(m){ $("dlgDel").hidden = true; $("dlg").addEventListener("close", () => $("dlgDel").hidden = false, { once: true }); edit("Назва сузір’я", cname(m), v => write("skyNames/" + m, v)) }
 function drawCard(){
-  const m = localDay().slice(0, 7), l = starsOf(m), all = stars().length, sig = JSON.stringify([l, tree.people, all]); if ($("skyCard").sig === sig) return; $("skyCard").sig = sig;
+  const m = localDay().slice(0, 7), l = starsOf(m), all = stars().length, light = !document.documentElement.hasAttribute("data-dark"), sig = JSON.stringify([l, tree.people, all, light]); if ($("skyCard").sig === sig) return; $("skyCard").sig = sig;
   const t = el("span"); t.append(el("b", "", "Наше небо"), el("span", "", l.length ? `${MONTHS[m.slice(5) - 1]}: ${l.length} ${plural(l.length, "зірка", "зірки", "зірок")}` : all ? "Цього місяця ще жодної зірки" : "Перша зірка чекає на вас"));
-  const demo = [[.2, .3], [.45, .55], [.7, .35], [.85, .7]].map(([x, y], i) => ["d" + i, { t: "", x, y }]), g = drawStars(l.length ? l : demo, true); if (!l.length) g.style.opacity = .35;
+  const demo = [[.2, .3], [.45, .55], [.7, .35], [.85, .7]].map(([x, y], i) => ["d" + i, { t: "", x, y }]), g = (paper = light, drawStars(l.length ? l : demo, true)); paper = false; if (!l.length) g.style.opacity = .35;
   $("skyCard").replaceChildren(g, t);
 }
 $("skyCard").onclick = () => goSky(localDay().slice(0, 7));
@@ -639,16 +666,17 @@ function openReact(base, cur){
 // ---------- профіль і вигляд ----------
 let draft, asked = false;
 function applyLook(d = $("prof").open ? draft : person(me)){
-  const r = document.documentElement.dataset;
-  r.theme = THEMES[d?.theme] ? d.theme : "auto"; r.pattern = PATTERNS[d?.pattern] ? d.pattern : "none";
-  document.querySelector("meta[name=theme-color]").content = getComputedStyle($("shell")).getPropertyValue("--bg").trim();
+const root = document.documentElement, r = root.dataset, on = listId === "sky"; let t = THEMES[d?.theme] || SKIES[d?.theme] ? d.theme : "auto"; if (on) t = SKY_FOR[t] || t;
+  r.theme = t; r.pattern = PATTERNS[d?.pattern] && !on ? d.pattern : "none"; root.toggleAttribute("data-sky", !!SKIES[t]);
+  const css = getComputedStyle(root); root.toggleAttribute("data-dark", css.colorScheme === "dark");
+  document.querySelector("meta[name=theme-color]").content = css.getPropertyValue("--bg").trim(); if (key && !on) drawCard();
 }
 calm.addEventListener("change", render);
 matchMedia("(prefers-color-scheme:dark)").addEventListener("change", () => applyLook());
 function options(box, map, field, deco){
-  $(box).replaceChildren(...Object.entries(map).map(([v, label]) => { const b = el("button", "", label); b.type = "button";
+  $(box).replaceChildren(...Object.entries(map).map(([v, label]) => { const b = el("button", "", label); b.type = "button"; b.dataset.o = field;
     b.setAttribute("aria-pressed", draft[field] === v); deco?.(b, v, label);
-    b.onclick = () => { draft[field] = v; for (const x of $(box).children) x.setAttribute("aria-pressed", x === b); applyLook() }; return b }));
+    b.onclick = () => { draft[field] = v; for (const x of document.querySelectorAll(`[data-o=${field}]`)) x.setAttribute("aria-pressed", x === b); applyLook() }; return b }));
 }
 function openProf(){
   const p = person(me), all = Object.keys(tree.people || {}).filter(person), taken = all.filter(i => i !== me).map(i => person(i).color);
@@ -658,7 +686,7 @@ function openProf(){
   $("people").replaceChildren(...all.map(i => { const b = el("button", "", person(i).name); b.type = "button";
     b.onclick = () => { me = i; store.set("me:" + key, me); $("prof").close(); render() }; return b }));
   options("colors", COLORS, "color", (b, v, l) => { b.textContent = ""; b.style.setProperty("--c", v); b.setAttribute("aria-label", l); b.disabled = taken.includes(v) && v !== draft.color });
-  options("themes", THEMES, "theme", (b, v) => b.dataset.theme = v);
+  options("themes", THEMES, "theme", (b, v) => b.dataset.theme = v); options("skies", SKIES, "theme", (b, v) => b.dataset.theme = v);
   options("patterns", PATTERNS, "pattern");
   if (!$("prof").open) $("prof").showModal();
   $("prof").scrollTop = 0;
