@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Списки">
+<meta name="theme-color" content="#f3f5f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151a18" media="(prefers-color-scheme: dark)">
+<title>Списки</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f6b52'/%3E%3Cpath d='M18 33l10 10 19-22' fill='none' stroke='white' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>
+// ====== ЄДИНЕ НАЛАШТУВАННЯ: адреса Firebase Realtime Database ======
+const DB_URL = "";
+// Приклад: "https://my-lists-default-rtdb.europe-west1.firebasedatabase.app"
+</script>
+<style>
+:root{--bg:#f3f5f1;--card:#fff;--ink:#1b2421;--mute:#5f6d67;--line:#dbe1dc;--acc:#1f6b52;--on:#fff;--bad:#a8321f}
+@media(prefers-color-scheme:dark){:root{--bg:#151a18;--card:#1f2623;--ink:#e8eeea;--mute:#9aa8a1;--line:#333d38;--acc:#6cc7a4;--on:#10201a;--bad:#f0917f}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 system-ui,sans-serif}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;min-height:44px;min-width:44px;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{max-width:600px;margin:auto;padding:calc(12px + env(safe-area-inset-top)) 16px 120px}
+header{display:flex;align-items:center;gap:4px;min-height:52px}
+h1{font-size:26px;line-height:1.2;margin:0;flex:1;overflow-wrap:anywhere;min-width:0}
+.icon{font-size:24px;color:var(--acc);flex:none}
+.link{color:var(--acc);font-weight:600;padding:0 8px;flex:none}
+#status{color:var(--mute);font-size:14px;margin:0 0 14px;min-height:20px}
+#status.bad{color:var(--bad)}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+.open{flex:1;display:flex;align-items:center;gap:12px;text-align:left;padding:14px 16px;min-width:0}
+.open b{flex:1;font-weight:600;overflow-wrap:anywhere;min-width:0}
+.open span{color:var(--mute);font-variant-numeric:tabular-nums}
+.check{width:52px;height:52px;display:grid;place-items:center;flex:none}
+.check i{width:26px;height:26px;border:2px solid var(--mute);border-radius:8px;display:grid;place-items:center}
+.check svg{display:none;width:16px}
+.done .check i{background:var(--acc);border-color:var(--acc)}
+.done .check svg{display:block;stroke:var(--on)}
+.text{flex:1;text-align:left;padding:12px 14px 12px 0;overflow-wrap:anywhere;min-width:0}
+.done .text{color:var(--mute);text-decoration:line-through}
+.sub{display:flex;align-items:center;justify-content:space-between;color:var(--mute);margin:14px 0 4px}
+.empty{color:var(--mute);padding:28px 4px}
+#add{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+#add div{max-width:568px;margin:auto;display:flex;gap:8px}
+input{width:100%;min-width:0;height:48px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 14px}
+.main{background:var(--acc);color:var(--on);border-radius:12px;padding:0 18px;font-weight:600;height:48px;flex:none}
+dialog{border:0;border-radius:16px;background:var(--card);color:var(--ink);padding:20px;width:min(420px,calc(100vw - 32px))}
+dialog::backdrop{background:#0008}
+dialog h2{margin:0 0 14px;font-size:19px}
+.row{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.danger{color:var(--bad);margin-right:auto;font-weight:600;padding:0 8px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);border-radius:12px;padding:4px 8px 4px 16px;display:flex;align-items:center;gap:6px;max-width:calc(100vw - 32px);min-height:48px}
+#toast button{font-weight:700;padding:0 10px}
+#welcome p{color:var(--mute)}
+#welcome form{display:flex;gap:8px;margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+  <section id="welcome" hidden>
+    <h1>Спільні списки</h1>
+    <p>Створи простір і надішли посилання другій людині. Усі списки в ньому будуть спільні.</p>
+    <button class="main" id="create">Створити простір</button>
+    <p>Тебе вже запросили? Встав посилання:</p>
+    <form id="join"><input id="joinUrl" aria-label="Посилання" autocomplete="off"><button class="main">Відкрити</button></form>
+  </section>
+  <section id="app" hidden>
+    <header>
+      <button class="icon" id="back" aria-label="Назад до списків">←</button>
+      <h1 id="title"></h1>
+      <button class="link" id="rename">Змінити</button>
+      <button class="link" id="share">Запросити</button>
+    </header>
+    <p id="status" role="status"></p>
+    <ul id="rows"></ul>
+    <div class="sub" id="doneHead" hidden><span id="doneCount"></span><button class="link" id="clear">Прибрати виконані</button></div>
+    <ul id="doneRows"></ul>
+    <p class="empty" id="empty" hidden></p>
+  </section>
+</main>
+<form id="add" hidden><div><input id="addText" maxlength="500" autocomplete="off" enterkeyhint="done"><button class="main">Додати</button></div></form>
+<div id="toast" role="status" hidden><span></span><button>Повернути</button></div>
+<dialog id="dlg"><form method="dialog"><h2></h2><input id="dlgText" maxlength="500" autocomplete="off">
+  <div class="row"><button type="button" class="danger" id="dlgDel">Видалити</button><button type="button" class="link" id="dlgNo">Скасувати</button><button class="main">Зберегти</button></div></form></dialog>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const store = {
+  get(k, d){ try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)) } catch {} }
+};
+const rnd = n => { const a = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+  return [...crypto.getRandomValues(new Uint8Array(n))].map(b => a[b & 63]).join("") };
+const keyFrom = s => (String(s).match(/#k=([\w-]{22,64})/) || [])[1];
+const BASE = DB_URL.trim().replace(/\/+$/, "");
+
+let key, tree = {}, outbox = [], listId = null, es, lastSeen = 0, online = false, denied = false, sending = false, retry, toastTimer;
+
+// ---------- дані ----------
+function setAt(path, val){
+  const p = path.split("/").filter(Boolean);
+  if (!p.length) { tree = val || {}; return }
+  let o = tree;
+  for (const s of p.slice(0, -1)) { if (typeof o[s] !== "object" || !o[s]) { if (val === null) return; o[s] = {} } o = o[s] }
+  if (val === null) delete o[p.at(-1)]; else o[p.at(-1)] = structuredClone(val);
+}
+function save(){ store.set("tree:" + key, tree); store.set("outbox:" + key, outbox) }
+function write(path, val){ setAt(path, val); outbox.push({ path, val }); save(); render(); flush() }
+
+async function flush(){
+  if (!BASE || sending) return;
+  sending = true; clearTimeout(retry);
+  try {
+    while (outbox.length) {
+      const op = outbox[0];
+      const r = await fetch(`${BASE}/rooms/${key}/${op.path}.json?print=silent`, { method: "PUT", body: JSON.stringify(op.val) });
+      denied = r.status === 401 || r.status === 403;
+      if (!r.ok) throw 0;
+      outbox.shift(); save();
+    }
+  } catch { retry = setTimeout(flush, 5000) }
+  sending = false; status();
+}
+function connect(){
+  if (!BASE) return status();
+  if (es) es.close();
+  lastSeen = Date.now();
+  const src = es = new EventSource(`${BASE}/rooms/${key}.json`);
+  const seen = () => { lastSeen = Date.now(); online = true; status() };
+  const onData = patch => e => {
+    if (src !== es) return;
+    const { path, data } = JSON.parse(e.data);
+    if (patch) for (const k in data) setAt(path + "/" + k, data[k]); else setAt(path, data);
+    for (const op of outbox) setAt(op.path, op.val); // ще не надіслані зміни мають пріоритет
+    denied = false; save(); render(); seen();
+  };
+  src.addEventListener("put", onData(false));
+  src.addEventListener("patch", onData(true));
+  src.addEventListener("keep-alive", () => src === es && seen());
+  src.onerror = () => { if (src === es) { online = false; status() } };
+}
+function resume(){ if (key) { connect(); flush() } }
+setInterval(() => { if (key && BASE && !document.hidden && (es.readyState === 2 || Date.now() - lastSeen > 75000)) resume() }, 8000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) resume() });
+addEventListener("online", resume);
+addEventListener("offline", () => { online = false; status() });
+
+// ---------- вигляд ----------
+function status(){
+  const s = $("status"); s.className = "";
+  if (!BASE) s.textContent = "Пробний режим: базу ще не підключено, списки лише на цьому пристрої";
+  else if (denied) { s.textContent = "База відхилила запит. Перевір правила доступу"; s.className = "bad" }
+  else if (!online) s.textContent = outbox.length ? "Немає зв’язку. Зміни надішлються пізніше" : "З’єднання…";
+  else s.textContent = outbox.length ? "Зберігаю…" : "Синхронізовано";
+}
+const sorted = (o, f) => Object.entries(o || {}).filter(([, v]) => v && typeof v[f] === "string").sort((a, b) => (a[1].at || 0) - (b[1].at || 0) || (a[0] < b[0] ? -1 : 1));
+const lists = () => sorted(tree.lists, "name");
+const items = id => sorted(tree.lists?.[id]?.items, "t");
+function el(tag, cls, text){ const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e }
+
+function render(){
+  if (listId && !tree.lists?.[listId]?.name) { listId = null }
+  const L = listId && tree.lists[listId];
+  $("title").textContent = L ? L.name : "Списки";
+  $("back").hidden = $("rename").hidden = !L; $("share").hidden = !!L;
+  $("addText").placeholder = L ? "Новий пункт" : "Назва нового списку";
+  $("addText").setAttribute("aria-label", $("addText").placeholder);
+  const focus = document.activeElement?.dataset?.f;
+  let open = [], done = [];
+  if (L) {
+    for (const [id, it] of items(listId)) {
+      const li = el("li", it.done ? "done" : ""), c = el("button", "check"), t = el("button", "text", it.t);
+      c.innerHTML = '<i><svg viewBox="0 0 16 16" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.5 3.5L13 4.5"/></svg></i>';
+      c.setAttribute("role", "checkbox"); c.setAttribute("aria-checked", !!it.done); c.setAttribute("aria-label", it.t);
+      c.dataset.f = "c" + id; t.dataset.f = "t" + id;
+      const base = `lists/${listId}/items/${id}`;
+      c.onclick = () => write(base + "/done", !it.done);
+      t.onclick = () => edit("Змінити пункт", it.t, v => write(base + "/t", v), () => remove(base, it, "Пункт видалено"));
+      li.append(c, t); (it.done ? done : open).push(li);
+    }
+  } else for (const [id, l] of lists()) {
+    const all = items(id), b = el("button", "open"), left = all.filter(([, i]) => !i.done).length;
+    b.append(el("b", "", l.name), el("span", "", all.length ? (left ? `залишилось ${left}` : "готово") : "порожній"));
+    b.dataset.f = "l" + id; b.onclick = () => go(id);
+    const li = el("li"); li.append(b); open.push(li);
+  }
+  $("rows").replaceChildren(...open); $("doneRows").replaceChildren(...done);
+  $("doneHead").hidden = !done.length; $("doneCount").textContent = `Виконано: ${done.length}`;
+  $("empty").hidden = open.length + done.length > 0;
+  $("empty").textContent = L ? "Тут поки порожньо. Додай перший пункт унизу." : "Списків ще немає. Напиши назву першого внизу.";
+  if (focus) document.querySelector(`[data-f="${CSS.escape(focus)}"]`)?.focus({ preventScroll: true });
+  status();
+}
+function go(id){ // кнопка «назад» на телефоні повертає до переліку
+  history.pushState({ list: id }, ""); listId = id; $("addText").value = ""; render(); scrollTo(0, 0);
+}
+addEventListener("popstate", e => { if (keyFrom(location.hash) !== key) return location.reload(); listId = e.state?.list || null; render() });
+addEventListener("hashchange", () => { if (keyFrom(location.hash) !== key) location.reload() });
+
+let onSave, onDel;
+function edit(title, val, s, d){ $("dlg").querySelector("h2").textContent = title; $("dlgText").value = val; onSave = s; onDel = d; $("dlg").showModal() }
+$("dlg").querySelector("form").onsubmit = () => { const v = $("dlgText").value.trim(); if (v) onSave(v) };
+$("dlgNo").onclick = () => $("dlg").close();
+$("dlgDel").onclick = () => { $("dlg").close(); onDel() };
+
+function toast(text, undo){
+  clearTimeout(toastTimer); const t = $("toast"); t.hidden = false; t.firstChild.textContent = text;
+  t.lastChild.hidden = !undo; t.lastChild.onclick = () => { t.hidden = true; undo() };
+  toastTimer = setTimeout(() => t.hidden = true, 6000);
+}
+function remove(path, val, text){ const copy = structuredClone(val); write(path, null); toast(text, () => write(path, copy)) }
+
+$("add").onsubmit = e => {
+  e.preventDefault(); const v = $("addText").value.trim(); if (!v) return;
+  $("addText").value = "";
+  if (listId) { write(`lists/${listId}/items/${rnd(12)}`, { t: v, done: false, at: Date.now() }) }
+  else { const id = rnd(12); write(`lists/${id}`, { name: v, at: Date.now() }); go(id) }
+};
+$("addText").onpaste = e => { // вставлений багаторядковий текст стає окремими пунктами
+  const rows = e.clipboardData.getData("text").split(/\r?\n/).map(s => s.trim().slice(0, 500)).filter(Boolean);
+  if (!listId || rows.length < 2) return;
+  e.preventDefault(); const now = Date.now();
+  rows.forEach((t, i) => write(`lists/${listId}/items/${rnd(12)}`, { t, done: false, at: now + i }));
+};
+$("back").onclick = () => history.state?.list ? history.back() : (listId = null, render());
+$("rename").onclick = () => { const id = listId, l = tree.lists[id];
+  edit("Змінити список", l.name, v => write(`lists/${id}/name`, v), () => { $("back").click(); remove(`lists/${id}`, l, "Список видалено") }) };
+$("clear").onclick = () => {
+  const id = listId, d = items(id).filter(([, i]) => i.done).map(([k, i]) => [k, structuredClone(i)]);
+  d.forEach(([k]) => write(`lists/${id}/items/${k}`, null));
+  toast(`Прибрано: ${d.length}`, () => d.forEach(([k, i]) => write(`lists/${id}/items/${k}`, i)));
+};
+$("share").onclick = async () => {
+  const url = location.href;
+  try { if (navigator.share) await navigator.share({ title: "Спільні списки", url }); else { await navigator.clipboard.writeText(url); toast("Посилання скопійовано") } }
+  catch (e) { if (e.name !== "AbortError") prompt("Скопіюй посилання:", url) }
+};
+
+// ---------- запуск ----------
+function start(k){
+  key = k; store.set("lastKey", k); history.replaceState(null, "", "#k=" + k);
+  tree = store.get("tree:" + k, {}); outbox = store.get("outbox:" + k, []);
+  $("welcome").hidden = true; $("app").hidden = $("add").hidden = false;
+  render(); connect(); flush();
+}
+$("create").onclick = () => start(rnd(28));
+$("join").onsubmit = e => { e.preventDefault(); const k = keyFrom($("joinUrl").value); k ? start(k) : toast("Це не схоже на посилання-запрошення") };
+const first = keyFrom(location.hash) || store.get("lastKey", null);
+first ? start(first) : $("welcome").hidden = false;
+</script>
+</body>
+</html>
